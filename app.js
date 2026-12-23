@@ -1,289 +1,348 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, State } from './vendor/ts-fsrs.mjs';
-
-const CHAVE = 'milpalavras.v1';
-const META = 1000;
-const agendador = fsrs(generatorParameters({ enable_fuzz: true }));
+const CHAVE = 'cartoes-revisao.v1';
 const $ = (id) => document.getElementById(id);
+const LETRAS = 'ABCDEFGH';
 
-const PEDIDO = `Você é meu professor de espanhol. Converse comigo em espanhol, em nível iniciante, e corrija meus erros com explicações curtas em português.
+const PEDIDO = `Leia a matéria que eu mandar e monte cartões de estudo. Responda SOMENTE com um bloco de código JSON neste formato:
 
-Quando eu escrever "gerar JSON", responda SOMENTE com um bloco de código JSON com as palavras novas ou que errei na conversa, neste formato:
+{"titulo":"Nome da matéria","cartoes":[
+  {"modulo":"Assunto","pergunta":"Enunciado da questão","alternativas":["primeira","segunda","terceira","quarta","quinta"],"correta":"B","explicacao":"Por que esta é a certa, em uma frase."},
+  {"modulo":"Assunto","frente":"Pergunta curta","verso":"Resposta curta","explicacao":"Uma dica para lembrar."}
+]}
 
-{"palavras":[{
-  "es":"la manzana",
-  "pt":"a maçã",
-  "pronuncia":"la man-SSÁ-na",
-  "emoji":"🍎",
-  "categoria":"comida",
-  "frases":[
-    {"es":"Como una manzana al día.","pt":"Como uma maçã por dia."},
-    {"es":"La tarta de manzana está rica.","pt":"A torta de maçã está gostosa."}
-  ]
-}]}
+Regras: use só o que está na matéria; "correta" é a letra da alternativa certa; misture questões e cartões de pergunta curta; frases curtas e em português simples.`;
 
-Regras: substantivos com artigo; "pronuncia" escrita para um brasileiro ler, com a sílaba forte em MAIÚSCULAS; sempre 2 frases curtas com tradução; um emoji que represente a palavra.`;
-
-/* ---------- estado ---------- */
-const padrao = () => ({ palavras: {}, cartas: {}, dia: { data: '', novas: 0, certas: 0, erradas: 0 }, ajustes: { porDia: 10, frente: 'es', sotaque: 'es-ES' } });
+/* ---------- estado (fica só neste aparelho) ---------- */
+let base = { titulo: 'Cartões de revisão', cartoes: [] };
+const padrao = () => ({ colados: [], titulo: '', notas: {}, filtro: { modulo: '', tipo: '', quantos: 20 }, sessao: null });
 let estado = carregar();
-let atual = null, virada = false;
 
 function carregar() {
   try {
-    const salvo = JSON.parse(localStorage.getItem(CHAVE));
-    if (salvo?.palavras) return { ...padrao(), ...salvo };
+    const s = JSON.parse(localStorage.getItem(CHAVE));
+    if (s && Array.isArray(s.colados)) return { ...padrao(), ...s };
   } catch { /* dado corrompido: começa de novo */ }
   return padrao();
 }
 function salvar() {
   try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
-  catch { alert('Não foi possível salvar neste aparelho (armazenamento cheio ou bloqueado).'); }
-}
-function hoje() {
-  const d = new Date().toLocaleDateString('sv-SE');
-  if (estado.dia.data !== d) estado.dia = { data: d, novas: 0, certas: 0, erradas: 0 };
-  return estado.dia;
+  catch { recado('Não consegui salvar neste aparelho: memória cheia ou bloqueada.'); }
 }
 
-/* ---------- importação ---------- */
-const texto = (v) => (typeof v === 'string' ? v.trim() : '');
-const chaveDe = (es) => es.toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
+/* ---------- cartões ---------- */
+const texto = (v) => (typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '');
+const chaveDe = (t) => t.toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
 
 function lerJSON(bruto) {
   const i = bruto.search(/[[{]/);
   const f = Math.max(bruto.lastIndexOf('}'), bruto.lastIndexOf(']'));
-  if (i < 0 || f < i) throw new Error('Não encontrei JSON no texto.');
+  if (i < 0 || f < i) throw new Error('Não encontrei JSON no texto colado.');
   const corte = bruto.slice(i, f + 1);
   try { return JSON.parse(corte); }
   catch {
     try { return JSON.parse(corte.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1')); }
-    catch { throw new Error('O JSON está incompleto ou com erro. Peça ao ChatGPT para gerar de novo.'); }
+    catch { throw new Error('O JSON está incompleto ou com erro. Copie de novo a resposta inteira.'); }
   }
 }
-function limpar(p) {
-  const es = texto(p?.es), pt = texto(p?.pt);
-  if (!es || !pt) return null;
-  return {
-    es, pt,
-    pronuncia: texto(p.pronuncia),
-    emoji: texto(p.emoji),
-    categoria: texto(p.categoria),
-    imagem: /^https:\/\//.test(texto(p.imagem)) ? texto(p.imagem) : '',
-    frases: (Array.isArray(p.frases) ? p.frases : [])
-      .map((f) => ({ es: texto(f?.es), pt: texto(f?.pt) })).filter((f) => f.es).slice(0, 2),
-  };
+/** Aceita a letra ("B"), o número (0 = primeira) ou o próprio texto da alternativa certa. */
+function indiceCerto(v, alternativas) {
+  if (Number.isInteger(v)) return v;
+  const t = texto(v);
+  if (/^[a-h][).]?$/i.test(t)) return LETRAS.indexOf(t[0].toUpperCase());
+  if (/^\d$/.test(t)) return Number(t);
+  return alternativas.findIndex((a) => chaveDe(a) === chaveDe(t));
 }
-function adicionar(lista, sobrescrever = true) {
-  let novas = 0, atualizadas = 0, ignoradas = 0;
+function limpar(c) {
+  const comum = { modulo: texto(c?.modulo) || 'Geral', explicacao: texto(c?.explicacao), obs: texto(c?.obs) };
+  const pergunta = texto(c?.pergunta) || texto(c?.frente);
+  if (!pergunta) return null;
+  if (Array.isArray(c.alternativas)) {
+    const alternativas = c.alternativas.map((a) => texto(a).replace(/^[a-h]\)\s*/i, '')).filter(Boolean).slice(0, 8);
+    const correta = indiceCerto(c.correta, alternativas);
+    if (alternativas.length < 2 || !alternativas[correta]) return null;
+    return { ...comum, pergunta, alternativas, correta, ...(texto(c.numero) ? { numero: texto(c.numero) } : {}) };
+  }
+  const verso = texto(c.verso) || texto(c.resposta);
+  return verso ? { ...comum, frente: pergunta, verso } : null;
+}
+const idDe = (c) => chaveDe(`${c.modulo}|${c.pergunta || c.frente}`);
+function todos() { return [...base.cartoes, ...estado.colados]; }
+function adicionar(lista, titulo) {
+  const ja = new Set(todos().map(idDe));
+  let novos = 0, repetidos = 0, ignorados = 0;
   for (const item of lista) {
-    const p = limpar(item);
-    if (!p) { ignoradas++; continue; }
-    const k = chaveDe(p.es);
-    if (estado.palavras[k]) { if (!sobrescrever) continue; atualizadas++; } else novas++;
-    estado.palavras[k] = p;
+    const c = limpar(item);
+    if (!c) { ignorados++; continue; }
+    if (ja.has(idDe(c))) { repetidos++; continue; }
+    ja.add(idDe(c)); estado.colados.push(c); novos++;
   }
+  if (novos && texto(titulo) && !base.cartoes.length) estado.titulo = texto(titulo);
   salvar();
-  return { novas, atualizadas, ignoradas };
+  return { novos, repetidos, ignorados };
 }
 
-/* ---------- repetição espaçada (FSRS) ---------- */
-function reviver(c) {
-  return { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
-}
-function fila() {
-  const agora = Date.now();
-  const fimDoDia = new Date().setHours(23, 59, 59, 999);
-  const aprendendo = [], revisoes = [], novas = [], depois = [];
-  for (const k of Object.keys(estado.palavras)) {
-    const c = estado.cartas[k];
-    if (!c) { novas.push(k); continue; }
-    const due = Date.parse(c.due);
-    if (c.state === State.Review) { if (due <= fimDoDia) revisoes.push(k); }
-    else if (due <= agora) aprendendo.push(k);
-    else if (due <= fimDoDia) depois.push(k);
-  }
-  const porData = (a, b) => Date.parse(estado.cartas[a].due) - Date.parse(estado.cartas[b].due);
-  aprendendo.sort(porData); revisoes.sort(porData); depois.sort(porData);
-  const vagas = Math.max(0, estado.ajustes.porDia - hoje().novas);
-  return { aprendendo, revisoes, novas: novas.slice(0, vagas), depois, novasRestantes: novas.length };
-}
-function responder(acertou) {
-  if (!atual || !virada) return;
-  const agora = new Date();
-  const antiga = estado.cartas[atual.k];
-  const { card } = agendador.next(antiga ? reviver(antiga) : createEmptyCard(agora), agora, acertou ? Rating.Good : Rating.Again);
-  estado.cartas[atual.k] = card;
-  const d = hoje();
-  if (!antiga) d.novas++;
-  acertou ? d.certas++ : d.erradas++;
-  salvar();
-  estado.cartas[atual.k] = JSON.parse(JSON.stringify(card));
-  proxima();
-}
-
-/* ---------- áudio ---------- */
-function falar(frase) {
-  if (!('speechSynthesis' in window)) return alert('Este navegador não tem voz.');
-  speechSynthesis.cancel();
-  const fala = new SpeechSynthesisUtterance(frase);
-  fala.lang = estado.ajustes.sotaque;
-  const vozes = speechSynthesis.getVoices();
-  const voz = vozes.find((v) => v.lang.replace('_', '-') === fala.lang) || vozes.find((v) => v.lang.startsWith('es'));
-  if (voz) fala.voice = voz;
-  fala.rate = 0.85;
-  speechSynthesis.speak(fala);
-}
-
-/* ---------- tela ---------- */
+/* ---------- desenho ---------- */
 function el(tag, props = {}, ...filhos) {
   const n = Object.assign(document.createElement(tag), props);
-  n.append(...filhos.filter(Boolean));
+  n.append(...filhos.flat().filter((f) => f !== null && f !== undefined && f !== false && f !== ''));
   return n;
 }
-const botaoSom = (frase) => el('button', { className: 'som', textContent: '🔊', title: 'Ouvir', ariaLabel: `Ouvir: ${frase}`, onclick: (e) => { e.stopPropagation(); falar(frase); } });
-function figura(p) {
-  if (!p.imagem) return el('div', { className: 'figura', textContent: p.emoji || '💬' });
-  const img = el('img', { className: 'figura', src: p.imagem, alt: '' });
-  img.onerror = () => img.replaceWith(el('div', { className: 'figura', textContent: p.emoji || '💬' }));
-  return img;
-}
-function desenharCarta() {
-  const p = estado.palavras[atual.k];
-  const carta = $('carta');
-  if (!virada) {
-    carta.replaceChildren(
-      figura(p),
-      el('p', { className: 'palavra', textContent: atual.emPt ? p.pt : p.es }),
-      atual.emPt ? el('p', { className: 'suave', textContent: 'Como se diz em espanhol?' }) : botaoSom(p.es),
-    );
-  } else {
-    carta.replaceChildren(
-      figura(p),
-      el('p', { className: 'palavra', textContent: p.es }),
-      botaoSom(p.es),
-      p.pronuncia && el('p', { className: 'pronuncia', textContent: `[ ${p.pronuncia} ]` }),
-      el('p', { className: 'traducao', textContent: p.pt }),
-      ...p.frases.map((f) => el('div', { className: 'frase' }, botaoSom(f.es), el('p', { textContent: f.es }, el('small', { textContent: f.pt })))),
-    );
-  }
-  $('botoes-virar').hidden = virada;
-  $('botoes-nota').hidden = !virada;
-}
-function proxima() {
-  const f = fila();
-  // cartas em aprendizado primeiro; depois revisões, novas e, por fim, as que voltam ainda hoje
-  const k = f.aprendendo[0] ?? f.revisoes[0] ?? f.novas[0] ?? f.depois[0];
-  virada = false;
-  if (k) {
-    const lado = estado.ajustes.frente;
-    atual = { k, emPt: lado === 'pt' || (lado === 'mix' && Math.random() < 0.5) };
-    desenharCarta();
-  } else {
-    atual = null;
-    $('carta').replaceChildren(
-      el('div', { className: 'figura', textContent: '🎉' }),
-      el('p', { className: 'palavra', textContent: '¡Muy bien!' }),
-      el('p', { textContent: f.novasRestantes ? 'Você terminou por hoje. Volte amanhã ou aumente o limite de novas em Ajustes.' : 'Nada para revisar. Adicione palavras novas na aba Adicionar.' }),
-    );
-    $('botoes-virar').hidden = $('botoes-nota').hidden = true;
-  }
-  $('fila').textContent = `Revisar: ${f.revisoes.length + f.aprendendo.length + f.depois.length} · Novas: ${f.novas.length}`;
-  resumo();
-}
-function virar() {
-  if (!atual || virada) return;
-  virada = true;
-  desenharCarta();
-  falar(estado.palavras[atual.k].es);
-}
-function resumo() {
-  const total = Object.keys(estado.palavras).length;
-  const aprendidas = Object.entries(estado.cartas).filter(([k, c]) => estado.palavras[k] && c.state === State.Review).length;
-  const d = hoje();
-  $('meta-texto').textContent = `${aprendidas} / ${META}`;
-  $('barra-cheia').style.width = `${Math.min(100, (aprendidas / META) * 100)}%`;
-  $('barra').setAttribute('aria-valuenow', aprendidas);
-  $('resumo').textContent = `${aprendidas} aprendidas · ${total} no baralho · hoje: ✓ ${d.certas}  ✗ ${d.erradas}`;
-}
-function listar() {
-  const q = $('busca').value.trim().toLowerCase();
-  const itens = Object.entries(estado.palavras)
-    .filter(([, p]) => `${p.es} ${p.pt}`.toLowerCase().includes(q))
-    .sort(([, a], [, b]) => a.es.localeCompare(b.es, 'es'));
-  $('lista').replaceChildren(...itens.map(([k, p]) => {
-    const c = estado.cartas[k];
-    const situacao = !c ? '🆕 nova' : c.state === State.Review ? '✅ aprendida' : '🔁 aprendendo';
-    return el('li', {},
-      el('span', { textContent: p.emoji || '💬' }),
-      el('div', {}, el('b', { textContent: p.es }), el('div', { className: 'suave', textContent: `${p.pt} · ${situacao}` })),
-      botaoSom(p.es));
-  }));
+let relogio;
+function recado(t) {
+  $('recado').textContent = t; $('recado').hidden = false;
+  clearTimeout(relogio); relogio = setTimeout(() => { $('recado').hidden = true; }, 2500);
 }
 function mostrar(tela) {
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== `tela-${tela}`;
-  for (const b of document.querySelectorAll('nav button')) {
-    if (b.dataset.tela === tela) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-  }
-  if (tela === 'estudar') proxima();
-  if (tela === 'palavras') listar();
+  $('andamento').hidden = tela !== 'estudar';
+  if (tela === 'inicio') desenharInicio();
+  scrollTo(0, 0);
+}
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+/* ---------- início ---------- */
+function filtrados(f = estado.filtro) {
+  return todos().filter((c) => (!f.modulo || c.modulo === f.modulo) && (!f.tipo || (f.tipo === 'questao') === !!c.alternativas));
+}
+function fichas(alvo, opcoes, valor, escolher) {
+  $(alvo).replaceChildren(...opcoes.map(([v, nome]) => {
+    const b = el('button', { type: 'button', textContent: nome, onclick: () => escolher(v) });
+    b.setAttribute('aria-pressed', String(v === valor));
+    return b;
+  }));
+}
+function desenharInicio() {
+  const f = estado.filtro, lista = todos();
+  const modulos = [...new Set(lista.map((c) => c.modulo))];
+  if (f.modulo && !modulos.includes(f.modulo)) f.modulo = '';
+  const muda = (campo) => (v) => { f[campo] = v; salvar(); desenharInicio(); };
+  $('titulo').textContent = estado.titulo || base.titulo;
+  fichas('modulos', [['', 'Tudo'], ...modulos.map((m) => [m, m])], f.modulo, muda('modulo'));
+  fichas('tipos', [['', 'Misturado'], ['questao', 'Questões'], ['cartao', 'Cartões']], f.tipo, muda('tipo'));
+  const n = filtrados().length;
+  fichas('quantos', [[10, '10'], [20, '20'], [40, '40'], [0, `Todos (${n})`]], f.quantos, muda('quantos'));
+
+  const vai = f.quantos ? Math.min(f.quantos, n) : n;
+  $('comecar').disabled = !n;
+  $('comecar').textContent = n ? `Começar (${vai})` : 'Nenhum cartão com esse filtro';
+  const erradas = filtrados().filter((c) => estado.notas[idDe(c)]?.ultima === 0).length;
+  $('so-erradas').hidden = !erradas;
+  $('so-erradas').textContent = `Refazer só o que errei (${erradas})`;
+  const s = estado.sessao;
+  $('continuar').hidden = !s;
+  if (s) $('continuar').textContent = `Continuar de onde parei (${s.i} de ${s.itens.length})`;
+
+  $('placar').replaceChildren(...modulos.map((m) => {
+    const doModulo = lista.filter((c) => c.modulo === m);
+    const certas = doModulo.filter((c) => estado.notas[idDe(c)]?.ultima === 1).length;
+    const cheio = el('i'); cheio.style.width = `${(certas / doModulo.length) * 100}%`;
+    return el('li', {}, el('div', {}, el('span', { textContent: m }), el('span', { className: 'suave', textContent: `${certas} de ${doModulo.length} certas` })), el('div', { className: 'barra' }, cheio));
+  }));
 }
 
-/* ---------- eventos ---------- */
-document.querySelector('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) mostrar(b.dataset.tela); };
-$('virar').onclick = virar;
-$('carta').onclick = virar;
-$('errei').onclick = () => responder(false);
-$('acertei').onclick = () => responder(true);
-document.addEventListener('keydown', (e) => {
-  if ($('tela-estudar').hidden || e.target.closest('button, input, textarea, select')) return;
-  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virar(); }
-  if (e.key === '1') responder(false);
-  if (e.key === '2') responder(true);
-});
-$('pedido').textContent = PEDIDO;
-$('copiar-pedido').onclick = async () => {
-  try { await navigator.clipboard.writeText(PEDIDO); $('copiar-pedido').textContent = '✅ Copiado'; }
-  catch { $('pedido').parentElement.open = true; }
-};
-$('importar').onclick = () => {
-  try {
-    const dados = lerJSON($('entrada').value);
-    const r = adicionar(Array.isArray(dados) ? dados : dados.palavras ?? [dados]);
-    $('aviso-importar').textContent = `✅ ${r.novas} novas, ${r.atualizadas} atualizadas${r.ignoradas ? `, ${r.ignoradas} ignoradas (sem "es" ou "pt")` : ''}.`;
-    if (r.novas || r.atualizadas) $('entrada').value = '';
-    resumo();
-  } catch (erro) { $('aviso-importar').textContent = `⚠️ ${erro.message}`; }
-};
-$('busca').oninput = listar;
-for (const [id, campo] of [['por-dia', 'porDia'], ['frente', 'frente'], ['sotaque', 'sotaque']]) {
-  $(id).value = estado.ajustes[campo];
-  $(id).onchange = () => {
-    estado.ajustes[campo] = campo === 'porDia' ? Math.min(100, Math.max(1, parseInt($(id).value, 10) || 10)) : $(id).value;
-    $(id).value = estado.ajustes[campo];
-    salvar();
-  };
+/* ---------- estudo ---------- */
+function embaralhar(v) {
+  const a = [...v];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
-$('exportar').onclick = () => {
-  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(estado)], { type: 'application/json' })), download: `mil-palavras-${hoje().data}.json` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+/** Alternativa como "Todas as alternativas" precisa ficar no lugar: a questão não é embaralhada. */
+const presa = (c) => c.alternativas.some((a) => /\b(alternativas?|afirmativas?|respostas?|opções|anteriores)\b/i.test(a));
+/** Primeiro as erradas, depois as que nunca viu, por último as que já acertou. */
+function peso(c) { const n = estado.notas[idDe(c)]; return !n ? 1 : n.ultima === 0 ? 0 : 2; }
+function iniciar(lista) {
+  estado.sessao = {
+    i: 0,
+    itens: lista.map((c) => ({ id: idDe(c), ordem: c.alternativas ? (presa(c) ? c.alternativas.map((_, k) => k) : embaralhar(c.alternativas.map((_, k) => k))) : null, marcou: null, certo: null })),
+  };
+  salvar(); mostrar('estudar'); desenharCartao();
+}
+function comecar() {
+  const f = estado.filtro;
+  let lista = embaralhar(filtrados()).sort((a, b) => peso(a) - peso(b));
+  if (f.quantos) lista = lista.slice(0, f.quantos);
+  if (lista.length) iniciar(embaralhar(lista));
+}
+function atual() {
+  const s = estado.sessao; const item = s?.itens[s.i];
+  return item ? { item, cartao: todos().find((c) => idDe(c) === item.id) } : null;
+}
+function anotar(item, certo) {
+  item.certo = certo;
+  const n = estado.notas[item.id] || { certas: 0, erradas: 0 };
+  certo ? n.certas++ : n.erradas++;
+  n.ultima = certo ? 1 : 0;
+  estado.notas[item.id] = n;
+  salvar();
+}
+let virada = false;
+function desenharCartao() {
+  const s = estado.sessao; let a = atual();
+  while (a && !a.cartao) { s.itens.splice(s.i, 1); a = atual(); } // cartão apagado no meio do caminho
+  if (!a) return terminar();
+  virada = false;
+  const { item, cartao } = a;
+  const feitos = s.itens.filter((x) => x.certo !== null);
+  $('barra-cheia').style.width = `${(s.i / s.itens.length) * 100}%`;
+  $('barra').setAttribute('aria-valuemax', s.itens.length); $('barra').setAttribute('aria-valuenow', s.i);
+  $('resumo').replaceChildren(el('span', { textContent: `${s.i + 1} de ${s.itens.length}` }), el('span', { textContent: `✓ ${feitos.filter((x) => x.certo).length}   ✗ ${feitos.filter((x) => !x.certo).length}` }));
+  if (cartao.alternativas) desenharQuestao(item, cartao); else desenharVirar(item, cartao);
+  scrollTo(0, 0);
+}
+function retorno(certo, c) {
+  return el('div', { className: 'retorno', role: 'status' },
+    certo !== null && el('p', { className: `veredito ${certo ? 'sim' : 'nao'}`, textContent: certo ? '✓ Acertou' : '✗ Errou' }),
+    c.explicacao && el('p', { textContent: c.explicacao }),
+    c.obs && el('p', { className: 'nota', textContent: c.obs }));
+}
+function desenharQuestao(item, c) {
+  const feito = item.certo !== null;
+  const opcoes = item.ordem.map((k, pos) => {
+    const b = el('button', { type: 'button', disabled: feito, onclick: () => marcar(k) }, el('b', { textContent: LETRAS[pos] }), el('span', { textContent: c.alternativas[k] }));
+    if (feito) b.className = k === c.correta ? 'certa' : k === item.marcou ? 'errada' : 'apagada';
+    return b;
+  });
+  $('carta').className = 'carta';
+  $('carta').replaceChildren(
+    el('p', { className: 'etiqueta', textContent: c.numero ? `${c.modulo} · questão ${c.numero} da prova` : c.modulo }),
+    el('p', { className: 'pergunta', textContent: c.pergunta }),
+    el('div', { className: 'opcoes' }, opcoes),
+    feito && retorno(item.certo, c));
+  $('botoes').replaceChildren(...(feito ? [el('button', { className: 'principal', id: 'seguir', textContent: ultimo() ? 'Ver resultado' : 'Próxima', onclick: seguir })] : []));
+}
+function marcar(k) {
+  const a = atual(); if (!a || a.item.certo !== null) return;
+  a.item.marcou = k;
+  anotar(a.item, k === a.cartao.correta);
+  desenharQuestao(a.item, a.cartao);
+  $('botoes').scrollIntoView({ block: 'nearest' });
+}
+function desenharVirar(item, c) {
+  $('carta').className = 'carta virar';
+  $('carta').replaceChildren(...[
+    el('p', { className: 'etiqueta', textContent: c.modulo }),
+    el('p', { className: 'pergunta', textContent: c.frente }),
+    ...(virada ? [el('p', { className: 'resposta', textContent: c.verso }), c.explicacao ? el('p', { className: 'dica', textContent: c.explicacao }) : null, c.obs ? el('p', { className: 'nota', textContent: c.obs }) : null] : []),
+  ].filter(Boolean));
+  $('botoes').replaceChildren(...(virada
+    ? [el('button', { className: 'errei', id: 'errei', textContent: '✗ Errei', onclick: () => responder(false) }), el('button', { className: 'acertei', id: 'acertei', textContent: '✓ Acertei', onclick: () => responder(true) })]
+    : [el('button', { className: 'principal', id: 'virar', textContent: 'Ver resposta', onclick: virar })]));
+}
+function virar() {
+  const a = atual(); if (!a || a.cartao.alternativas || virada) return;
+  virada = true; desenharVirar(a.item, a.cartao);
+}
+function responder(certo) {
+  const a = atual(); if (!a || a.cartao.alternativas || !virada) return;
+  anotar(a.item, certo); seguir();
+}
+const ultimo = () => estado.sessao.i >= estado.sessao.itens.length - 1;
+function seguir() {
+  const a = atual(); if (!a || a.item.certo === null) return;
+  estado.sessao.i++; salvar();
+  if (atual()) desenharCartao(); else terminar();
+}
+
+/* ---------- resultado ---------- */
+function terminar() {
+  const s = estado.sessao; if (!s) return mostrar('inicio');
+  const porId = new Map(todos().map((c) => [idDe(c), c]));
+  const feitos = s.itens.filter((x) => x.certo !== null && porId.has(x.id));
+  estado.sessao = null; salvar();
+  if (!feitos.length) return mostrar('inicio');
+  const certos = feitos.filter((x) => x.certo).length, nota = Math.round((certos / feitos.length) * 100);
+  const erradas = feitos.filter((x) => !x.certo);
+  const frase = nota === 100 ? 'Tudo certo. Muito bem!' : nota >= 80 ? 'Muito bem! Falta pouco.' : nota >= 60 ? 'Bom caminho. Revise as erradas abaixo.' : 'Ainda não. Leia as erradas e refaça só elas.';
+  const modulos = [...new Set(feitos.map((x) => porId.get(x.id).modulo))];
+  $('tela-fim').replaceChildren(...[
+    el('div', { className: 'nota-final' }, el('strong', { className: nota >= 60 ? 'sim' : 'nao', textContent: `${nota}%` }), el('p', { textContent: `${certos} de ${plural(feitos.length, 'cartão certo', 'certos')}` }), el('p', { textContent: frase })),
+    erradas.length ? el('button', { className: 'principal grande', id: 'refazer', textContent: `Refazer só as erradas (${erradas.length})`, onclick: () => iniciar(embaralhar(erradas.map((x) => porId.get(x.id)))) }) : null,
+    el('button', { className: `grande ${erradas.length ? 'secundario' : 'principal'}`, id: 'ao-inicio', textContent: 'Voltar ao início', onclick: () => mostrar('inicio') }),
+    modulos.length > 1 ? el('h2', { textContent: 'Por assunto' }) : null,
+    modulos.length > 1 ? el('ul', { className: 'placar' }, modulos.map((m) => {
+      const v = feitos.filter((x) => porId.get(x.id).modulo === m), ok = v.filter((x) => x.certo).length;
+      const cheio = el('i'); cheio.style.width = `${(ok / v.length) * 100}%`;
+      return el('li', {}, el('div', {}, el('span', { textContent: m }), el('span', { className: 'suave', textContent: `${ok} de ${v.length}` })), el('div', { className: 'barra' }, cheio));
+    })) : null,
+    erradas.length ? el('h2', { textContent: 'Para revisar' }) : null,
+    erradas.length ? el('ul', { className: 'revisar' }, erradas.map((x) => {
+      const c = porId.get(x.id);
+      return el('li', {}, el('p', { className: 'p', textContent: c.pergunta || c.frente }),
+        c.alternativas && x.marcou !== null && el('p', { className: 'nao', textContent: `✗ Você marcou: ${c.alternativas[x.marcou]}` }),
+        el('p', { className: 'sim', textContent: `✓ ${c.alternativas ? c.alternativas[c.correta] : c.verso}` }),
+        c.explicacao && el('p', { className: 'suave', textContent: c.explicacao }));
+    })) : null,
+  ].filter(Boolean));
+  mostrar('fim');
+}
+
+/* ---------- copiar e colar ---------- */
+async function copiar(t, aviso) {
+  try { await navigator.clipboard.writeText(t); recado(aviso); return true; }
+  catch {
+    const c = el('textarea', { value: t }); c.style.cssText = 'position:fixed;opacity:0'; document.body.append(c); c.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { /* sem cópia */ } c.remove();
+    recado(ok ? aviso : 'O navegador não deixou copiar.'); return ok;
+  }
+}
+/** Sai com a letra da certa, no mesmo formato que o "Colar" aceita. */
+const paraFora = () => JSON.stringify({ titulo: estado.titulo || base.titulo, cartoes: todos().map((c) => (c.alternativas ? { ...c, correta: LETRAS[c.correta] } : c)) }, (k, v) => (v === '' ? undefined : v), 1);
+
+$('copiar-json').onclick = () => copiar(paraFora(), `Copiado: ${plural(todos().length, 'cartão', 'cartões')}`);
+$('abrir-colar').onclick = () => { $('aviso-colar').textContent = ''; mostrar('colar'); };
+$('voltar').onclick = () => mostrar('inicio');
+$('colar').onclick = async () => {
+  try { $('entrada').value = await navigator.clipboard.readText(); }
+  catch { $('entrada').focus(); $('aviso-colar').textContent = 'Toque e segure no campo e escolha Colar.'; }
 };
-$('restaurar').onchange = async (e) => {
+$('adicionar').onclick = () => {
   try {
-    const copia = JSON.parse(await e.target.files[0].text());
-    if (!copia?.palavras || !copia?.cartas) throw new Error();
-    if (!confirm('Substituir o progresso deste aparelho pela cópia?')) return;
-    estado = { ...padrao(), ...copia };
-    salvar();
-    location.reload();
-  } catch { $('aviso-copia').textContent = '⚠️ Este arquivo não é uma cópia válida.'; }
-  finally { e.target.value = ''; }
+    const d = lerJSON($('entrada').value);
+    const lista = Array.isArray(d) ? d : d.cartoes ?? d.questoes ?? [d];
+    if (!Array.isArray(lista)) throw new Error('O JSON precisa ter uma lista chamada "cartoes".');
+    const r = adicionar(lista, d.titulo);
+    $('aviso-colar').textContent = [`✅ ${plural(r.novos, 'cartão novo', 'cartões novos')}`, r.repetidos && plural(r.repetidos, 'já existia', 'já existiam'), r.ignorados && `${plural(r.ignorados, 'ignorado', 'ignorados')} por falta de pergunta ou resposta`].filter(Boolean).join(' · ');
+    if (r.novos) $('entrada').value = '';
+  } catch (erro) { $('aviso-colar').textContent = `⚠️ ${erro.message}`; }
 };
+$('pedido').textContent = PEDIDO;
+$('copiar-pedido').onclick = () => copiar(PEDIDO, 'Pedido copiado');
+$('zerar').onclick = () => { if (confirm('Zerar os acertos e erros deste aparelho?')) { estado.notas = {}; estado.sessao = null; salvar(); recado('Progresso zerado'); } };
+$('apagar-colados').onclick = () => {
+  if (!estado.colados.length) return recado('Não há cartões colados.');
+  if (confirm(`Apagar ${plural(estado.colados.length, 'cartão colado', 'cartões colados')}?`)) { estado.colados = []; estado.titulo = ''; estado.sessao = null; salvar(); recado('Apagados'); }
+};
+
+/* ---------- eventos ---------- */
+$('comecar').onclick = comecar;
+$('continuar').onclick = () => { mostrar('estudar'); desenharCartao(); };
+$('so-erradas').onclick = () => iniciar(embaralhar(filtrados().filter((c) => estado.notas[idDe(c)]?.ultima === 0)));
+$('sair').onclick = terminar;
+$('carta').onclick = (e) => { if (!e.target.closest('button')) virar(); };
+document.addEventListener('keydown', (e) => {
+  if ($('tela-estudar').hidden || e.ctrlKey || e.metaKey || e.altKey || !atual()) return;
+  const { item, cartao } = atual(); const t = e.key.toUpperCase();
+  if (cartao.alternativas) {
+    const pos = /^[1-8]$/.test(t) ? Number(t) - 1 : t.length === 1 ? LETRAS.indexOf(t) : -1;
+    if (item.certo === null && pos >= 0 && item.ordem[pos] !== undefined) { e.preventDefault(); marcar(item.ordem[pos]); }
+    else if (item.certo !== null && (t === 'ENTER' || t === ' ' || t === 'ARROWRIGHT')) { e.preventDefault(); seguir(); }
+  } else if (!virada && (t === 'ENTER' || t === ' ')) { e.preventDefault(); virar(); }
+  else if (virada && (t === '1' || t === 'ARROWLEFT')) { e.preventDefault(); responder(false); }
+  else if (virada && (t === '2' || t === 'ARROWRIGHT')) { e.preventDefault(); responder(true); }
+});
+// Deslizar no cartão virado: direita acertei, esquerda errei.
+let x0 = null, y0 = 0;
+$('carta').addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+$('carta').addEventListener('touchend', (e) => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = Math.abs(e.changedTouches[0].clientY - y0); x0 = null;
+  if (virada && Math.abs(dx) > 70 && dy < 60) responder(dx > 0);
+}, { passive: true });
 
 /* ---------- início ---------- */
 try {
-  const r = await fetch('dados/inicial.json');
-  adicionar((await r.json()).palavras, false); // só acrescenta o que ainda não existe
-} catch { /* sem rede na primeira visita: segue com o que houver */ }
-proxima();
+  const d = await (await fetch('dados/cartoes.json')).json();
+  base = { titulo: texto(d.titulo) || base.titulo, cartoes: d.cartoes.map(limpar).filter(Boolean) };
+} catch { recado('Sem internet: usando só o que já está neste aparelho.'); }
+document.title = estado.titulo || base.titulo;
+mostrar('inicio');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

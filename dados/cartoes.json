@@ -1,0 +1,1367 @@
+{
+ "titulo": "Produtos perigosos",
+ "cartoes": [
+  {
+   "modulo": "Legislação",
+   "numero": "1",
+   "pergunta": "Sobre o exame toxicológico, indique a correta:",
+   "alternativas": [
+    "Todas as categorias de habilitação devem fazer o exame, desde que exista no campo observação \"exerce atividade remunerada\".",
+    "Acima de 70 anos nenhuma categoria é obrigada a fazer o exame.",
+    "Caso possua categoria C, D ou E e esteja conduzindo veículo de categoria A ou B, posso ser notificado se o exame periódico estiver vencido.",
+    "Aqueles que conduzem veículos da categoria C, D ou E devem fazer o exame periódico a cada 2 anos e 6 meses.",
+    "Nenhuma das opções anteriores está correta."
+   ],
+   "correta": "D",
+   "explicacao": "Quem é C, D ou E faz o exame para tirar e renovar a CNH e, com menos de 70 anos, repete a cada 2 anos e 6 meses (CTB, art. 148-A)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "2",
+   "pergunta": "Conforme o artigo 258 do Código de Trânsito Brasileiro (CTB), as infrações punidas com multa classificam-se em:",
+   "alternativas": [
+    "Leve, média, grave e gravíssima.",
+    "Perigosa, leve, punitiva e média.",
+    "Gravíssima, pesada, relativamente grave.",
+    "Perigosíssima multiplicada por três, média com agravantes.",
+    "Grave com agravantes de acordo com o tipo de medida administrativa."
+   ],
+   "correta": "A",
+   "explicacao": "São quatro: leve, média, grave e gravíssima, valendo 3, 4, 5 e 7 pontos."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "3",
+   "pergunta": "Sobre a contagem de pontos na redação dada pela Lei 14.071 de 2020, indique a verdadeira:",
+   "alternativas": [
+    "20 (vinte) pontos, caso constem 2 (duas) ou mais infrações graves.",
+    "30 (trinta) pontos, caso conste 1 (uma) infração grave.",
+    "40 (quarenta) pontos, caso não conste nenhuma infração gravíssima.",
+    "40 (quarenta) pontos, caso não conste nenhuma infração gravíssima, mas só para condutores que exercem atividade remunerada ao veículo.",
+    "Independentemente de qual for a infração, é 40 pontos para todos os condutores."
+   ],
+   "correta": "C",
+   "explicacao": "Em 12 meses: 20 pontos com duas ou mais gravíssimas, 30 com uma gravíssima e 40 sem nenhuma. A pegadinha: a prova troca \"gravíssima\" por \"grave\". Quem exerce atividade remunerada tem sempre 40 (CTB, art. 261)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "4",
+   "pergunta": "Ao condutor caberá a responsabilidade pelas infrações decorrentes:",
+   "alternativas": [
+    "Da má conservação das rodovias, estradas, pontes e viadutos.",
+    "Das falhas de projeto e da qualidade dos materiais usados na fabricação do veículo.",
+    "Dos atos praticados na direção do veículo.",
+    "Das modificações da identificação do veículo.",
+    "Da falta de identificação do tipo de carga transportada."
+   ],
+   "correta": "C",
+   "explicacao": "O condutor responde pelo que faz ao volante; o proprietário, pela regularização e conservação do veículo (CTB, art. 257)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "5",
+   "pergunta": "A cada infração grave cometida, é computado o seguinte número de pontos:",
+   "alternativas": [
+    "7 (sete) pontos.",
+    "2 (dois) pontos.",
+    "4 (quatro) pontos.",
+    "5 (cinco) pontos.",
+    "3 (três) pontos."
+   ],
+   "correta": "D",
+   "explicacao": "Leve 3, média 4, grave 5, gravíssima 7 (CTB, art. 259)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "6",
+   "pergunta": "Dentre outras, o responsável pela infração fica sujeito às seguintes penalidades:",
+   "alternativas": [
+    "Advertência, retenção do veículo e recolhimento da CNH.",
+    "Cassação da CNH, recolhimento do CPF.",
+    "Multa, advertência por escrito, suspensão do direito de dirigir, cassação da CNH.",
+    "Transbordo do excesso de carga, recolhimento de animais soltos nas vias.",
+    "Retenção do veículo, advertência, recolhimento do certificado de registro."
+   ],
+   "correta": "C",
+   "explicacao": "Penalidade é punição: multa, advertência por escrito, suspensão, cassação e curso de reciclagem. Retenção, remoção, recolhimento e transbordo são medidas administrativas."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "7",
+   "pergunta": "Sobre o exame de aptidão física e mental, realizado no local de residência ou domicílio do examinado, preliminar e renovável, marque a periodicidade correta:",
+   "alternativas": [
+    "A cada 10 (dez) anos, para condutores com idade superior a 50 (cinquenta) anos.",
+    "A cada 5 (cinco) anos, para condutores com idade igual ou superior a 50 (cinquenta) anos e inferior a 70 (setenta) anos.",
+    "A cada 3 (três) anos, para condutores com idade superior a 80 (oitenta) anos.",
+    "A cada 8 (oito) anos, para condutores de até 69 (sessenta e nove) anos.",
+    "A cada 5 (cinco) anos, para condutores com idade superior a 70 (setenta) anos."
+   ],
+   "correta": "B",
+   "explicacao": "Menos de 50 anos: 10 anos. De 50 a 69: 5 anos. A partir de 70: 3 anos (CTB, art. 147, § 2º)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "8",
+   "pergunta": "É considerada infração de trânsito a desobediência aos sinais das placas de:",
+   "alternativas": [
+    "Advertência.",
+    "Indicação.",
+    "Regulamentação.",
+    "Educativas.",
+    "Dispositivos delimitadores, de canalização, de proteção de área, de uso temporário."
+   ],
+   "correta": "C",
+   "explicacao": "Placa de regulamentação traz ordem ou proibição: desobedecer é infração. Advertência avisa do perigo; indicação orienta."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "9",
+   "pergunta": "Ao deixar de usar o cinto de segurança, o condutor comete uma infração:",
+   "alternativas": [
+    "Gravíssima, passível apenas de multa.",
+    "Grave, passível de multa e retenção do veículo até a colocação do cinto.",
+    "Média, passível de multa e remoção do veículo.",
+    "Só uma advertência por escrito e um bom conselho.",
+    "Cabe cassação da CNH se for reincidente nos últimos 12 meses."
+   ],
+   "correta": "B",
+   "explicacao": "Falta do cinto é infração grave, com multa e retenção do veículo até a colocação (CTB, art. 167)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "10",
+   "pergunta": "Dentre outras normas, o trânsito de veículos nas vias terrestres abertas à circulação obedecerá à seguinte regra:",
+   "alternativas": [
+    "Os veículos que estiverem à direita terão preferência em caso de cruzamento não sinalizado.",
+    "A circulação far-se-á por qualquer lado da pista, independentemente do tamanho do veículo.",
+    "Sendo um caminhão de grande porte, mantenha-se sempre à esquerda.",
+    "Os veículos com peso acima de cinquenta toneladas têm preferência sobre os demais.",
+    "A preferência é de quem chegar primeiro no cruzamento de vias."
+   ],
+   "correta": "A",
+   "explicacao": "Sem sinalização, passa primeiro quem vem pela direita do condutor (CTB, art. 29, III). Antes dela vêm duas regras: quem está na rodovia e quem já circula na rotatória."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "11",
+   "pergunta": "O condutor habilitado na categoria C pode conduzir:",
+   "alternativas": [
+    "Veículo motorizado utilizado no transporte de carga, em que seu peso bruto total exceda a 3.500 kg.",
+    "Veículo de transporte de passageiros com mais de nove passageiros.",
+    "Veículos com reboque ou semirreboque com mais de 6.000 kg de peso bruto total.",
+    "Veículos de duas e três rodas.",
+    "Ônibus articulado."
+   ],
+   "correta": "A",
+   "explicacao": "C é caminhão: carga acima de 3.500 kg. D é passageiros (mais de 8 lugares, fora o motorista). E é combinação com reboque ou articulado. A é moto."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "12",
+   "pergunta": "Qual dos condutores abaixo terá sua CNH suspensa:",
+   "alternativas": [
+    "Aquele que ultrapassar em faixa contínua.",
+    "Aquele que passar em medidor de velocidade acima de 50% da velocidade regulamentada.",
+    "Aquele que deixa de usar o cinto de segurança.",
+    "Aquele que falar ao telefone ao dirigir.",
+    "Nenhuma das alternativas está correta."
+   ],
+   "correta": "B",
+   "explicacao": "Passar mais de 50% acima do limite é gravíssima, com multa multiplicada por 3 e suspensão direta (CTB, art. 218, III)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "13",
+   "pergunta": "Sobre luzes, indique a INCORRETA:",
+   "alternativas": [
+    "Devo fazer uso de faróis ligados sob chuva, neblina ou cerração.",
+    "Em rodovias de pista simples devo fazer o uso dos faróis ligados mesmo durante o dia.",
+    "Em rodovias de pista dupla com separadores físicos, será considerada infração a falta do uso dos faróis ligados durante o dia.",
+    "O DRL (luz de rodagem diurna) substitui o farol de luz baixa em rodovias.",
+    "Motocicletas, motonetas e ciclomotores deverão estar sempre com os faróis ligados, mesmo durante o dia."
+   ],
+   "correta": "C",
+   "explicacao": "De dia, a obrigação vale nas rodovias de pista simples fora da cidade, para veículo sem DRL. Pista dupla não entra na regra (CTB, art. 40, § 2º)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "14",
+   "pergunta": "Sobre vestimenta para motorista de transporte de produtos perigosos, está correto afirmar que:",
+   "alternativas": [
+    "O condutor pode conduzir de pé descalço.",
+    "O condutor pode conduzir de sandália.",
+    "O condutor deve conduzir com calçados fechados, que se firmem aos pés e não comprometam o uso dos pedais.",
+    "O condutor deve usar EPI (Equipamento de Proteção Individual) para a condução.",
+    "Todas as alternativas estão erradas."
+   ],
+   "correta": "C",
+   "explicacao": "Para dirigir: calçado fechado e firme no pé. O EPI fica na cabine, para a emergência."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "15",
+   "pergunta": "O condutor das categorias C, D ou E que for flagrado dirigindo com seu exame toxicológico vencido há mais de 30 dias:\nI – Terá suspensão de três meses do direito de dirigir;\nII – Comete uma infração leve;\nIII – Só comete infração se possuir \"exerce atividade remunerada\" em seu prontuário;\nIV – Comete uma infração gravíssima.",
+   "alternativas": [
+    "As afirmativas I e IV estão corretas.",
+    "As afirmativas II e III estão corretas.",
+    "As afirmativas I, II e III estão corretas.",
+    "Todas as afirmativas estão corretas.",
+    "Nenhuma afirmativa está correta."
+   ],
+   "correta": "A",
+   "explicacao": "A infração é gravíssima, com multa multiplicada por 5.",
+   "obs": "A prova é de 2023. Na lei de hoje, a suspensão vem com exame positivo (3 meses) ou com reincidência em 12 meses. Na prova, marque I e IV; na estrada, vale a lei atual."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "16",
+   "pergunta": "Sobre documentação no transporte, é correto dizer que:",
+   "alternativas": [
+    "Não é mais obrigatória.",
+    "CRLV (Certificado de Registro e Licenciamento de Veículo) e CNH (Carteira Nacional de Habilitação) podem ser apresentados de forma digital.",
+    "Só será aceito certificado de licenciamento anual impresso, pois só a CNH pode ser digital.",
+    "Certificado do curso especializado não é mais aceito para fiscalização.",
+    "Todas as alternativas estão erradas."
+   ],
+   "correta": "B",
+   "explicacao": "Os dois valem no celular, pelo aplicativo oficial CNH do Brasil (antiga Carteira Digital de Trânsito)."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "17",
+   "pergunta": "O condutor que for flagrado dirigindo suspenso:",
+   "alternativas": [
+    "Será notificado e liberado para conduzir seu veículo.",
+    "Levará uma advertência por escrito.",
+    "Comete uma infração de natureza leve.",
+    "Comete crime inafiançável.",
+    "Terá sua CNH cassada."
+   ],
+   "correta": "E",
+   "explicacao": "Dirigir durante a suspensão leva à cassação (CTB, art. 263, I). Também pode ser crime do art. 307, mas não é inafiançável."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "18",
+   "pergunta": "Quando é permitido ao motorista parar o seu veículo no acostamento das rodovias?",
+   "alternativas": [
+    "Para bater pneus.",
+    "Quando estiver com vontade de ligar para casa.",
+    "Somente em casos de emergência.",
+    "Para cumprir seu tempo de descanso obrigatório.",
+    "Sempre que tiver alguma nova mensagem em seu celular."
+   ],
+   "correta": "C",
+   "explicacao": "Acostamento é para emergência. Bater pneu, telefonar e descansar se faz em posto ou ponto de parada."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "19",
+   "pergunta": "De acordo com a legislação de trânsito, qual dessas informações NÃO é preciso conter no disco ou fita diagrama (tacógrafo):",
+   "alternativas": [
+    "Identificação do condutor.",
+    "Identificação do veículo.",
+    "Data.",
+    "Velocidade.",
+    "Quilometragem total."
+   ],
+   "correta": "E",
+   "explicacao": "O registro traz condutor, veículo, data e hora, velocidade, tempos parado e rodando e a distância percorrida naquele período. A quilometragem total do veículo não é exigida."
+  },
+  {
+   "modulo": "Legislação",
+   "numero": "20",
+   "pergunta": "Deverá ser imposta a penalidade de advertência por escrito quando:",
+   "alternativas": [
+    "O condutor levar somente uma multa gravíssima no período de doze meses.",
+    "O condutor levar somente uma multa grave no período de doze meses.",
+    "O condutor levar duas médias no período de doze meses.",
+    "O condutor tiver levado somente uma infração leve ou média no período de doze meses.",
+    "O condutor provar que se arrependeu da conduta que gerou a infração."
+   ],
+   "correta": "D",
+   "explicacao": "Infração leve ou média, sem nenhuma outra nos últimos 12 meses, vira advertência por escrito (CTB, art. 267)."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "1",
+   "pergunta": "Qual das alternativas NÃO faz parte da direção defensiva:",
+   "alternativas": [
+    "Dirigir de modo a evitar acidentes.",
+    "Evitar acidentes apesar das condições adversas.",
+    "Procurar um culpado no acidente de trânsito.",
+    "Um conjunto de técnicas a fim de evitar acidentes.",
+    "Conhecimento, habilidade, atenção, previsão e decisão."
+   ],
+   "correta": "C",
+   "explicacao": "Direção defensiva evita o acidente. Achar culpado vem depois e não ajuda ninguém."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "2",
+   "pergunta": "O condutor defensivo é aquele que conduz o veículo:",
+   "alternativas": [
+    "Não se importando com os outros motoristas.",
+    "Sem se preocupar com os perigos.",
+    "Apenas tomando cuidado com seu próprio veículo.",
+    "Evitando acidentes, apesar das ações incorretas dos outros e das condições adversas.",
+    "Ignorando os pedestres."
+   ],
+   "correta": "D",
+   "explicacao": "Esta é a própria definição de direção defensiva."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "3",
+   "pergunta": "São considerados elementos básicos da direção defensiva:",
+   "alternativas": [
+    "Atenção, previsão e técnica.",
+    "Apenas habilidade.",
+    "Raciocínio lógico e reflexo.",
+    "Agilidade, técnica e reflexo.",
+    "Conhecimento, atenção, previsão, decisão/ação e habilidade."
+   ],
+   "correta": "E",
+   "explicacao": "São cinco: conhecimento, atenção, previsão, decisão e habilidade."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "4",
+   "pergunta": "O que você faria se o condutor que está trafegando ao seu lado trocasse de faixa sem sinalizar, \"fechando\" seu veículo?",
+   "alternativas": [
+    "Fazer valer seu direito, mesmo com o risco de um pequeno acidente, afinal você está com a razão.",
+    "Buzinar ininterruptamente.",
+    "Evitar a colisão, mesmo sabendo que ele está errado.",
+    "Ceder a vez, mas logo dar uma \"fechada\" no veículo, para ele \"aprender\".",
+    "Xingar o condutor até que ele pare o veículo para ver que está errado."
+   ],
+   "correta": "C",
+   "explicacao": "Ter razão não evita batida. O defensivo cede.",
+   "obs": "O fim da pergunta e o fim da alternativa sobre \"fazer valer seu direito\" estavam cortados na foto; completei pelo sentido."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "5",
+   "pergunta": "Para evitar colisão com o veículo que vem atrás, você deve:",
+   "alternativas": [
+    "Sinalizar suas intenções e, sempre que for parar, parar de forma gradativa.",
+    "Olhar para o retrovisor e frear bruscamente.",
+    "Acelerar deliberadamente, usando toda a potência do seu veículo, aumentando a distância em relação ao veículo que vem atrás.",
+    "Sempre que for frear seu veículo, ligar o pisca-alerta.",
+    "Não se preocupar, pois a responsabilidade é de quem vem atrás."
+   ],
+   "correta": "A",
+   "explicacao": "Avise antes e freie aos poucos, para dar tempo a quem vem atrás."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "6",
+   "pergunta": "Em uma via urbana, ao se aproximar de um cruzamento não sinalizado, terá preferência de passagem o veículo que:",
+   "alternativas": [
+    "Vier pela direita do condutor.",
+    "Vier pela esquerda do condutor.",
+    "Quem vai seguir em frente.",
+    "De maior porte.",
+    "Nenhuma das alternativas está correta."
+   ],
+   "correta": "A",
+   "explicacao": "Cruzamento sem sinal: a preferência é de quem vem pela direita."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "7",
+   "pergunta": "Ao perceber que um veículo vai ultrapassar o seu, você deve:",
+   "alternativas": [
+    "Não acelerar e mudar para a faixa da esquerda.",
+    "Acelerar seu veículo.",
+    "Facilitar a ultrapassagem, mantendo ou até mesmo diminuindo sua velocidade.",
+    "Não se preocupar, pois a responsabilidade é de quem ultrapassa.",
+    "Sinalizar com seta que o outro pode ultrapassar."
+   ],
+   "correta": "C",
+   "explicacao": "Facilite: fique à direita e não acelere. Acelerar aumenta o tempo do outro na contramão."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "8",
+   "pergunta": "São exemplos de condições adversas de TEMPO:",
+   "alternativas": [
+    "Freios com defeito, cansaço e chuva.",
+    "Curvas mal projetadas, lombadas não sinalizadas e granizo.",
+    "Uso abusivo de álcool, sono e ventos fortes.",
+    "Chuva, cerração, ventos fortes e granizo.",
+    "Chuva, granizo e ofuscamento por faróis de outros veículos."
+   ],
+   "correta": "D",
+   "explicacao": "Tempo é clima. Freio é do veículo, cansaço é do condutor, curva é da via e ofuscamento é da luz."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "9",
+   "pergunta": "Para evitar a condição adversa do condutor, devemos:",
+   "alternativas": [
+    "Tomar remédios tranquilizantes.",
+    "Comer bastante antes de dirigir.",
+    "Dormir bem antes de iniciar as viagens.",
+    "Sempre praticar a ansiedade e a preocupação.",
+    "Todas as alternativas estão corretas."
+   ],
+   "correta": "C",
+   "explicacao": "Sono e cansaço são as piores condições do condutor. Comer demais dá sono e calmante tira o reflexo."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "10",
+   "pergunta": "Para evitar colisão com o veículo que vai à sua frente, você deve:",
+   "alternativas": [
+    "Andar colado no veículo da frente.",
+    "Ficar alerta a todas as intenções do veículo da frente, mantendo distância segura.",
+    "Buzinar e dar sinal de luz para ele.",
+    "Ultrapassá-lo, independentemente da situação, pois se você for o primeiro da fila estará mais seguro.",
+    "Nenhuma das alternativas está correta."
+   ],
+   "correta": "B",
+   "explicacao": "Atenção e distância de seguimento evitam a batida na traseira."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "11",
+   "pergunta": "A aquaplanagem é um fator que tira a estabilidade do veículo. Identifique os fatores que a provocam:",
+   "alternativas": [
+    "Pista irregular, buracos e óleo na pista.",
+    "Pneus novos e devidamente calibrados.",
+    "Excesso de peso e \"pneus bons\" em dias chuvosos.",
+    "Pista molhada e escorregadia com formação de lâmina d'água, excesso de velocidade e pneus gastos.",
+    "Areia na pista."
+   ],
+   "correta": "D",
+   "explicacao": "Água na pista + velocidade + pneu gasto: o pneu perde o contato com o chão.",
+   "obs": "O fim da pergunta e a palavra \"gastos\" estavam cortados na foto; completei pelo sentido."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "12",
+   "pergunta": "Identifique quais fatores EVITAM acidente:",
+   "alternativas": [
+    "As ações incorretas dos outros condutores.",
+    "Condutor defensivo e as más condições das estradas.",
+    "Condição adversa de tempo e de luz.",
+    "Condutor defensivo, atento durante todo o deslocamento.",
+    "Andar com os pneus com calibragem abaixo da indicação do fabricante."
+   ],
+   "correta": "D",
+   "explicacao": "Só uma alternativa não traz nenhum fator de risco junto."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "13",
+   "pergunta": "Qual das alternativas abaixo NÃO é função do cinto:",
+   "alternativas": [
+    "Impedir a colisão dos passageiros com o interior do veículo.",
+    "Impedir que o condutor durma ao volante.",
+    "Impedir que os ocupantes do veículo sejam projetados para fora.",
+    "Evitar maiores sequelas em acidentes de trânsito.",
+    "Impedir a segunda colisão, evitando que condutor e passageiro sofram danos maiores."
+   ],
+   "correta": "B",
+   "explicacao": "O cinto segura o corpo na batida. Contra o sono, só parar e dormir."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "14",
+   "pergunta": "O condutor deverá manter distância de seguimento. Quando ela deve ser aumentada?",
+   "alternativas": [
+    "Em baixa velocidade, pois o veículo vai gastar mais tempo para parar.",
+    "Quando existe o aumento da velocidade, chuva ou indecisão do condutor que vai à sua frente.",
+    "Somente em baixa velocidade e com perfeitas condições de visibilidade.",
+    "Somente com chuva.",
+    "Nunca deve ser aumentada."
+   ],
+   "correta": "B",
+   "explicacao": "Mais velocidade, pista molhada ou motorista indeciso à frente: mais espaço."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "15",
+   "pergunta": "Após ingerir bebida alcoólica ou algum medicamento forte, a atitude correta do condutor é:",
+   "alternativas": [
+    "Não dirigir.",
+    "Fazer exercícios físicos antes de conduzir para eliminar o álcool do organismo.",
+    "Esperar uma hora para o efeito do álcool passar.",
+    "Tomar um banho frio ou café bem antes de conduzir.",
+    "Se não for mais que dois copos, pode dirigir."
+   ],
+   "correta": "A",
+   "explicacao": "Banho, café e exercício não tiram o álcool do sangue. A tolerância da lei é zero."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "16",
+   "pergunta": "Para evitar as colisões nos cruzamentos, o condutor defensivo deve:",
+   "alternativas": [
+    "Reduzir a velocidade, respeitar o direito de preferência, sinalizar suas intenções e, se necessário, parar.",
+    "Buzinar e cruzar a via rapidamente.",
+    "Cuidar somente sua esquerda.",
+    "Reduzir a velocidade, estar atento e fazer valer sua preferência.",
+    "Cuidar somente a sua direita."
+   ],
+   "correta": "A",
+   "explicacao": "Cuidado com a pegadinha \"fazer valer sua preferência\": o defensivo respeita, não impõe."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "17",
+   "pergunta": "É correto afirmar que a distância de segurança entre um veículo e outro:",
+   "alternativas": [
+    "Sempre será de 50 metros.",
+    "Sempre será de 30 metros.",
+    "Será sempre de 30 metros em pista seca.",
+    "Depende de uma série de fatores (tamanho do veículo, velocidade, carga, dentre outros).",
+    "Será de 5 metros."
+   ],
+   "correta": "D",
+   "explicacao": "Não há número fixo. Desconfie das alternativas com \"sempre\"."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "18",
+   "pergunta": "Você está em uma reta em um dia chuvoso e seu veículo começa a aquaplanar. O que você deve fazer?",
+   "alternativas": [
+    "Acelerar bastante para passar logo pelo local.",
+    "Girar o volante para ambos os lados.",
+    "Tirar o pé do acelerador até que o veículo retome a aderência com o solo.",
+    "Frear o veículo.",
+    "Jogar o veículo para o acostamento ou para a contramão, onde tiver menos água na pista."
+   ],
+   "correta": "C",
+   "explicacao": "Tire o pé, segure o volante reto e não freie, até o pneu voltar a tocar o chão."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "19",
+   "pergunta": "Todo condutor, antes de começar uma ultrapassagem, deve:",
+   "alternativas": [
+    "Ligar a seta indicando sua intenção.",
+    "Verificar no espelho se nenhum outro condutor já vem realizando uma ultrapassagem.",
+    "Verificar se o local onde vai ultrapassar é permitido.",
+    "Verificar se o veículo que pretende ultrapassar não indicou o propósito de ultrapassar um terceiro.",
+    "Todas as alternativas estão corretas."
+   ],
+   "correta": "E",
+   "explicacao": "Os quatro cuidados estão no CTB, art. 29, X e XI."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "numero": "20",
+   "pergunta": "Qual a principal causa de acidentes:",
+   "alternativas": [
+    "Problemas mecânicos.",
+    "Falhas humanas.",
+    "Problemas com as vias.",
+    "Situações adversas.",
+    "Outros problemas."
+   ],
+   "correta": "B",
+   "explicacao": "A maior parte dos acidentes nasce de erro humano: pressa, distração, sono, álcool."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "1",
+   "pergunta": "Quais as consequências da exposição do ouvido humano em ambientes com ruídos:",
+   "alternativas": [
+    "Aumento da capacidade auditiva.",
+    "Redução da capacidade auditiva, cansaço, irritação.",
+    "Redução da capacidade respiratória.",
+    "Redução da capacidade olfativa.",
+    "Todas as alternativas estão erradas."
+   ],
+   "correta": "B",
+   "explicacao": "Ruído forte gasta a audição, cansa e irrita."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "2",
+   "pergunta": "Algumas ações devem ser tomadas quando nos deparamos com acidente de trânsito, MENOS:",
+   "alternativas": [
+    "Sinalizar o local do acidente para evitar novo acidente.",
+    "Chamar socorro especializado.",
+    "Tentar acalmar as vítimas.",
+    "Retirar o mais rápido possível as vítimas de dentro do veículo.",
+    "Cuidar da segurança pessoal, verificando demais riscos do local do acidente."
+   ],
+   "correta": "D",
+   "explicacao": "Mexer na vítima pode lesar a coluna. Só se tira quem corre perigo imediato, como fogo."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "3",
+   "pergunta": "Em caso de queimadura de 2º grau (com bolhas), é correto:",
+   "alternativas": [
+    "Proteger o ferimento sem romper as bolhas e procurar socorro médico.",
+    "Não se preocupar com a queimadura, pois não é tão grave.",
+    "Romper as bolhas.",
+    "Aplicar pasta de dente e manteiga.",
+    "Passar gelo sobre as bolhas para resfriá-las."
+   ],
+   "correta": "A",
+   "explicacao": "A bolha protege contra infecção. Nada de pasta, manteiga ou gelo."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "4",
+   "pergunta": "Em caso de fratura exposta, deve-se sempre tentar colocar o osso no lugar, imediatamente após o acidente?",
+   "alternativas": [
+    "Somente se a vítima solicitar.",
+    "Somente em caso grave de sangramento.",
+    "Sim. Amarrando uma tala no membro fraturado.",
+    "Não. Deve-se tentar controlar o sangramento e acalmar a vítima.",
+    "Sim. Empurrando o osso para dentro com luvas."
+   ],
+   "correta": "D",
+   "explicacao": "Nunca se recoloca o osso. Cubra com pano limpo, controle o sangue e espere o socorro."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "5",
+   "pergunta": "Na presença de sangramento abundante no braço de uma vítima, qual o cuidado indicado?",
+   "alternativas": [
+    "Deixar o sangramento parar sozinho.",
+    "Jogar bastante água oxigenada tentando coagular o sangue.",
+    "Fazer compressa com sal para estancar o sangramento.",
+    "Dar bastante líquido para a pessoa beber.",
+    "Fazer compressão na hemorragia e, se possível, elevar o membro acima do coração."
+   ],
+   "correta": "E",
+   "explicacao": "Pressione firme com pano limpo e eleve o braço."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "6",
+   "pergunta": "Ao me deparar com um acidente de trânsito em que uma das vítimas está com sangramento na boca e nariz, afogando-se, devo:",
+   "alternativas": [
+    "Colocá-la na posição lateral de segurança.",
+    "Começar a pressão torácica.",
+    "Não devo fazer nada para não assumir a responsabilidade.",
+    "Pressionar o nariz até que pare o sangramento.",
+    "Puxar sua língua para fora."
+   ],
+   "correta": "A",
+   "explicacao": "De lado, o sangue escorre para fora e a pessoa consegue respirar."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "7",
+   "pergunta": "Quanto à sinalização no local de um acidente de trânsito:",
+   "alternativas": [
+    "Serve apenas para impedir a aplicação de multas.",
+    "Tem a finalidade de proteger todos os presentes no local do acidente e evitar novo acidente.",
+    "É feita colocando o triângulo de sinalização a 5 metros do acidente.",
+    "Não é uma obrigação sinalizar o local do acidente.",
+    "É obrigatória apenas em dias de chuva ou à noite."
+   ],
+   "correta": "B",
+   "explicacao": "Sinalizar vem antes de socorrer. O triângulo fica a no mínimo 30 metros, não a 5."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "8",
+   "pergunta": "Em caso de acidente com veículo de transporte de produto perigoso, você deve:",
+   "alternativas": [
+    "Procurar tirar a carga espalhada na pista o mais rapidamente.",
+    "Tentar estancar o vazamento se for veículo tanque.",
+    "Chamar o socorro e ficar longe do local do acidente.",
+    "Sempre ficar junto do veículo até a chegada do socorro.",
+    "Sempre tocar no produto para ver se ele de fato causa risco."
+   ],
+   "correta": "C",
+   "explicacao": "Afaste-se, com o vento pelas costas, isole e ligue 193. Não toque nem tente conter o produto."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "9",
+   "pergunta": "O catalisador veicular serve para:",
+   "alternativas": [
+    "Poluir mais.",
+    "Reduzir o barulho do motor.",
+    "Aumentar a potência do motor.",
+    "Diminuir a emissão de gases poluentes.",
+    "Eliminar a poluição visual."
+   ],
+   "correta": "D",
+   "explicacao": "O catalisador transforma gases tóxicos em gases menos nocivos. Quem reduz barulho é o silenciador."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "10",
+   "pergunta": "São efeitos da poluição sonora:",
+   "alternativas": [
+    "Perda auditiva.",
+    "Estresse e insônia.",
+    "Falta de concentração.",
+    "Aumento da pressão arterial.",
+    "Todas as alternativas estão corretas."
+   ],
+   "correta": "E",
+   "explicacao": "O barulho afeta o corpo todo, não só o ouvido."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "11",
+   "pergunta": "Qual o resultado do uso prolongado de um óleo lubrificante, além do período de troca:",
+   "alternativas": [
+    "O óleo fica carregado de metais pesados e passa a poluir mais, diminuindo a vida útil dos motores.",
+    "Prolonga a vida útil dos motores.",
+    "Melhora a lubrificação dos motores.",
+    "Aumenta o desempenho dos motores a diesel.",
+    "Contribui para a melhoria do desempenho dos veículos."
+   ],
+   "correta": "A",
+   "explicacao": "Óleo vencido perde a função, desgasta o motor e contamina mais."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "12",
+   "pergunta": "Assinale a alternativa que contém os objetivos da manutenção preventiva:",
+   "alternativas": [
+    "Aumentar emissão de poluentes.",
+    "Prolongar a vida útil do veículo, reduzindo os impactos ambientais.",
+    "Gerar maior consumo de combustíveis e peças, diminuindo a vida útil do veículo.",
+    "Reduzir a frota de veículos, pois não é necessário garantir a operação do serviço prestado.",
+    "Realizar a manutenção do veículo apenas quando ele parar de funcionar."
+   ],
+   "correta": "B",
+   "explicacao": "Preventiva é antes de quebrar. Consertar depois de parar é manutenção corretiva."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "13",
+   "pergunta": "Assinale a alternativa que contém os telefones do SAMU e do Corpo de Bombeiros, respectivamente:",
+   "alternativas": [
+    "191 e 198.",
+    "193 e 198.",
+    "191 e 193.",
+    "190 e 192.",
+    "192 e 193."
+   ],
+   "correta": "E",
+   "explicacao": "SAMU 192, Bombeiros 193, Polícia Militar 190, Polícia Rodoviária Federal 191."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "14",
+   "pergunta": "Quando utilizamos um extintor à base de água, usamos o método de:",
+   "alternativas": [
+    "Abafamento.",
+    "Resfriamento.",
+    "Ionização.",
+    "Irradiação.",
+    "Isolamento."
+   ],
+   "correta": "B",
+   "explicacao": "A água tira o calor. Abafar é tirar o oxigênio; isolar é tirar o combustível."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "15",
+   "pergunta": "Para apagar os incêndios da classe C (equipamentos elétricos energizados), qual a medida a ser tomada:",
+   "alternativas": [
+    "Utilizar extintores à base de água.",
+    "Utilizar extintores de água, gás ou espuma.",
+    "Abafamento, utilizando extintores de CO2.",
+    "Utilizar hidrantes, sendo possível.",
+    "Resfriamento."
+   ],
+   "correta": "C",
+   "explicacao": "Água e espuma conduzem eletricidade e dão choque. Use CO2 ou pó químico e, se puder, desligue a energia."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "16",
+   "pergunta": "Os materiais envolvidos nos incêndios da classe \"D\" são:",
+   "alternativas": [
+    "Máquinas elétricas, televisor e computador.",
+    "Gás liquefeito, gasolina e madeira.",
+    "Madeira, papelão, borracha e plástico.",
+    "Magnésio, titânio e potássio.",
+    "Madeira, tinta e verniz."
+   ],
+   "correta": "D",
+   "explicacao": "D é de metais que pegam fogo. Pede pó especial; água piora."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "17",
+   "pergunta": "Os materiais envolvidos nos incêndios da classe \"B\" são:",
+   "alternativas": [
+    "Graxa, borracha e tecido.",
+    "Tinta, papelão e plástico.",
+    "Gasolina, papel, tecido e borracha.",
+    "Plástico, tecido e madeira.",
+    "Gasolina, álcool, diesel e querosene."
+   ],
+   "correta": "E",
+   "explicacao": "B é de líquidos inflamáveis: queimam na superfície e não deixam brasa."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "18",
+   "pergunta": "Sobre extintor de incêndio, indique a FALSA:",
+   "alternativas": [
+    "É obrigatório em todos os veículos automotores.",
+    "É obrigatório para ônibus.",
+    "É obrigatório para veículo de transporte de produtos perigosos.",
+    "É obrigatório para caminhões.",
+    "É obrigatório para veículos de transporte de escolares."
+   ],
+   "correta": "A",
+   "explicacao": "Desde 2015 é facultativo nos carros de passeio. Continua obrigatório em caminhão, ônibus, escolar e produtos perigosos."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "19",
+   "pergunta": "Qual dos itens abaixo NÃO faz parte da classe A de incêndio:",
+   "alternativas": [
+    "Papel.",
+    "Tecido.",
+    "Gasolina.",
+    "Madeira.",
+    "Algodão."
+   ],
+   "correta": "C",
+   "explicacao": "A é de sólidos que deixam brasa e cinza. Gasolina é líquido inflamável, classe B."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "numero": "20",
+   "pergunta": "Quais as formas de extinção do tetraedro do fogo:",
+   "alternativas": [
+    "Resfriamento, abafamento e isolamento.",
+    "Jogar areia, tirar o oxigênio, adicionar hidrogênio.",
+    "Resfriamento e/ou abafamento.",
+    "Desligar a corrente elétrica e isolar a área.",
+    "Resfriamento, areia ou limalha de ferro."
+   ],
+   "correta": "A",
+   "explicacao": "Resfriar tira o calor, abafar tira o oxigênio, isolar tira o combustível. O quarto método é a extinção química, que quebra a reação em cadeia."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "1",
+   "pergunta": "Veículo portando somente painel alaranjado indica:",
+   "alternativas": [
+    "Transporte de somente um produto perigoso.",
+    "Transporte de vários produtos do mesmo risco.",
+    "Transporte de vários produtos com riscos diferentes.",
+    "Que não transporta produto perigoso.",
+    "Nenhuma das respostas está correta."
+   ],
+   "correta": "C",
+   "explicacao": "Com riscos diferentes na mesma carga, não há um rótulo que valha para todos: vai só o painel laranja, sem números."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "2",
+   "pergunta": "Qual das expressões abaixo deve ser evitada quando o assunto é simbologia do veículo ou equipamento de transporte?",
+   "alternativas": [
+    "Rótulo de risco.",
+    "Painel de segurança.",
+    "Simbologia.",
+    "Sinalização.",
+    "Placa ou plaquinhas."
+   ],
+   "correta": "E",
+   "explicacao": "Os nomes técnicos são rótulo de risco (losango) e painel de segurança (retângulo laranja)."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "3",
+   "pergunta": "Ao transportar apenas um tipo de produto perigoso em caminhão baú, o veículo deve portar:",
+   "alternativas": [
+    "3 (três) rótulos de risco e 3 (três) painéis de segurança.",
+    "4 (quatro) rótulos de risco e 3 (três) painéis de segurança.",
+    "4 (quatro) painéis de segurança e 3 (três) símbolos da árvore e peixe.",
+    "3 (três) rótulos de risco e 3 (três) símbolos de aquecimento.",
+    "4 (quatro) painéis de segurança e 3 (três) rótulos de risco."
+   ],
+   "correta": "E",
+   "explicacao": "Painel nos 4 lados. Rótulo em 3: nas duas laterais e atrás. Na frente não vai rótulo."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "4",
+   "pergunta": "O condutor de veículos transportando produtos perigosos, ao procurar um local para estacionar, deve levar em consideração que:",
+   "alternativas": [
+    "Pode estacionar em qualquer lugar, pois não existe qualquer distinção entre o seu veículo e os demais.",
+    "Deve dar prioridade a locais de grande movimentação de pessoas.",
+    "Deve sempre estacionar em áreas residenciais.",
+    "Deve evitar zonas residenciais, áreas densamente povoadas, de grande concentração de pessoas ou veículos, de proteção de mananciais, de reservatórios de água, de reservas florestais e ecológicas.",
+    "Não é importante planejar os locais de parada."
+   ],
+   "correta": "D",
+   "explicacao": "Se vazar, que seja longe de gente e de água. Por isso as paradas são planejadas."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "5",
+   "pergunta": "É considerado transporte de produto perigoso:",
+   "alternativas": [
+    "Cargas que excedam as dimensões de largura e altura.",
+    "Transporte de carga viva.",
+    "O transporte de produtos que tenham potencial de causar danos ou apresentar risco à saúde, segurança e meio ambiente, classificados conforme os critérios estabelecidos pelos órgãos competentes.",
+    "Todo produto cujo transporte requer cuidados especiais.",
+    "Máquinas e equipamentos de grandes dimensões."
+   ],
+   "correta": "C",
+   "explicacao": "Guarde os três: risco à saúde, à segurança e ao meio ambiente."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "6",
+   "pergunta": "No veículo, o rótulo de risco deve ser colocado em quais posições:",
+   "alternativas": [
+    "Na frente e atrás.",
+    "Atrás e nos lados.",
+    "Na frente e nos lados.",
+    "Somente nos lados.",
+    "Somente na frente e atrás."
+   ],
+   "correta": "B",
+   "explicacao": "Rótulo: laterais e traseira. Painel laranja: laterais, traseira e frente."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "7",
+   "pergunta": "O que significa o X na frente do número superior do painel de segurança, quando houver:",
+   "alternativas": [
+    "Que o produto não precisa de EPI (Equipamento de Proteção Individual) ou kit de emergência.",
+    "O produto transportado não reage com a água, pois existe compatibilidade.",
+    "O produto é neutro e não oferece risco.",
+    "O transporte do produto é liberado somente à noite.",
+    "O produto reage perigosamente com a água."
+   ],
+   "correta": "E",
+   "explicacao": "X = não jogue água."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "8",
+   "pergunta": "Como se encontra o Gás Liquefeito de Petróleo – GLP, também conhecido como gás de cozinha, sob pressão no cilindro (botijão), no momento em que ele é adquirido (cheio):",
+   "alternativas": [
+    "No estado sólido.",
+    "Gasoso dissolvido em óleo poroso.",
+    "Oleoso e dissolvido.",
+    "Principalmente na forma líquida.",
+    "Sob pressão e dissolvido em álcool anidro."
+   ],
+   "correta": "D",
+   "explicacao": "\"Liquefeito\" já diz: a pressão deixa a maior parte líquida, com um pouco de gás em cima."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "9",
+   "pergunta": "Os líquidos inflamáveis oferecem riscos de incêndio e explosão, por quê:",
+   "alternativas": [
+    "Não há desprendimento de vapores.",
+    "Os vapores são inertes (não possuem movimento).",
+    "Desprendem vapores inflamáveis (muitas vezes altamente inflamáveis).",
+    "São muito densos ou gelatinosos.",
+    "Liberam oxigênio."
+   ],
+   "correta": "C",
+   "explicacao": "O que queima é o vapor misturado ao ar, não o líquido."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "10",
+   "pergunta": "Qual o risco que um tanque vazio e contaminado de líquidos inflamáveis poderá oferecer:",
+   "alternativas": [
+    "É inofensivo à saúde.",
+    "Pode gerar gases altamente refrigerados.",
+    "Não oferece risco de explosão.",
+    "Pode explodir com uma simples fonte de ignição, como faíscas.",
+    "Pode se tornar um risco se for água ou solução de ácido."
+   ],
+   "correta": "D",
+   "explicacao": "Tanque vazio continua cheio de vapor misturado ao ar. Pode ser mais perigoso que o cheio."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "11",
+   "pergunta": "Os líquidos inflamáveis se tornam mais perigosos quando:",
+   "alternativas": [
+    "Passam do estado sólido para o estado líquido.",
+    "Ao passar para o estado sólido.",
+    "Ao encontrar o ponto de equilíbrio entre líquido e sólido.",
+    "Ao baixar sua temperatura.",
+    "Ao atingir o ponto de fulgor."
+   ],
+   "correta": "E",
+   "explicacao": "No ponto de fulgor o líquido já solta vapor suficiente para pegar fogo com uma faísca."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "12",
+   "pergunta": "São exemplos de sólidos inflamáveis:",
+   "alternativas": [
+    "Enxofre, magnésio, carvão e fósforo de segurança.",
+    "Ácido nítrico, gasolina, querosene e graxas.",
+    "Álcool, tintas, solventes e misturas.",
+    "Enxofre, querosene, tecido e plástico.",
+    "Gasolina, tecido, madeira e carvão vegetal."
+   ],
+   "correta": "A",
+   "explicacao": "Procure a lista só com sólidos. Gasolina, querosene e álcool são líquidos."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "13",
+   "pergunta": "Uma substância oxidante é aquela que pode:",
+   "alternativas": [
+    "Abafar a combustão (queima).",
+    "Liberar oxigênio, podendo aumentar uma combustão (queima).",
+    "Impedir o aumento de um incêndio.",
+    "Contribuir com a redução da queima.",
+    "Controlar a quantidade de calor liberada pelo material."
+   ],
+   "correta": "B",
+   "explicacao": "Oxidante dá oxigênio ao fogo. É a subclasse 5.1."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "14",
+   "pergunta": "O que devemos fazer para evitar riscos de incêndio com substâncias oxidantes:",
+   "alternativas": [
+    "Provocar mais liberação de oxigênio.",
+    "Evitar o contato com a substância que a faça liberar oxigênio.",
+    "Estimular a liberação de oxigênio na reação.",
+    "Resfriar lateralmente o recipiente com muito cuidado.",
+    "Inundar o ambiente com muita água morna."
+   ],
+   "correta": "B",
+   "explicacao": "Longe de graxa, óleo, papel, calor e de tudo que a faça reagir."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "15",
+   "pergunta": "Substâncias tóxicas são aquelas que:",
+   "alternativas": [
+    "Não fazem mal à saúde.",
+    "Auxiliam no controle da temperatura do ambiente.",
+    "Liberam oxigênio.",
+    "Afetam somente os animais domésticos.",
+    "Afetam a saúde e podem levar à morte."
+   ],
+   "correta": "E",
+   "explicacao": "Fazem mal se engolidas, respiradas ou pelo contato com a pele. É a subclasse 6.1."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "16",
+   "pergunta": "Qual o efeito da exposição prolongada a altos níveis de radioatividade, embora não consigamos ver:",
+   "alternativas": [
+    "Não prejudica o meio ambiente.",
+    "É inofensiva ao homem.",
+    "Pode causar congelamento, dependendo do grau de radioatividade.",
+    "Pode destruir os seres vivos e levar até a morte.",
+    "Pode se inflamar com facilidade."
+   ],
+   "correta": "D",
+   "explicacao": "Radiação não tem cheiro, cor nem barulho. É a classe 7."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "17",
+   "pergunta": "Se tivermos contato com substâncias corrosivas, elas podem provocar:",
+   "alternativas": [
+    "Não alteram o meio ambiente.",
+    "Corrosão, destruição e possivelmente envenenamento de seres vivos.",
+    "Não corroem os metais.",
+    "Somente vão reagir em contato com outros gases.",
+    "Não reagem em contato com água."
+   ],
+   "correta": "B",
+   "explicacao": "Corrosivo destrói a pele e o metal. É a classe 8: ácido sulfúrico, soda cáustica."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "18",
+   "pergunta": "Em caso de emergência no transporte de produtos perigosos, o condutor deverá:",
+   "alternativas": [
+    "Realizar massagem cardíaca imediatamente nas vítimas.",
+    "Adotar as medidas de sinalização da via, isolamento da carga, afastar-se e realizar a chamada de emergência.",
+    "Apenas aguardar a chegada da polícia.",
+    "Sempre jogar água na carga.",
+    "Sempre iniciar o transbordo da carga imediatamente."
+   ],
+   "correta": "B",
+   "explicacao": "A ordem: sinalizar, isolar, afastar-se, chamar. Transbordo é com equipe especializada."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "19",
+   "pergunta": "Quanto ao Equipamento de Proteção Individual utilizado no transporte de produtos perigosos, é correto afirmar que:",
+   "alternativas": [
+    "Pode ser utilizado de qualquer forma.",
+    "Deve ser utilizado somente pelo motorista; os demais envolvidos não precisam.",
+    "Podem estar sujos e contaminados.",
+    "Devem ser guardados junto com a carga no compartimento de carga.",
+    "Deve estar higienizado e acondicionado na cabine, devendo ser utilizado em situações de emergência, não podendo ser utilizado para outros fins."
+   ],
+   "correta": "E",
+   "explicacao": "Limpo, na cabine, só para emergência. Se ficasse com a carga, seria impossível alcançar num vazamento."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "numero": "20",
+   "pergunta": "As embalagens contendo produtos perigosos estão identificadas por até 09 (nove) pictogramas de risco químico, exigidos pela nova legislação do:",
+   "alternativas": [
+    "CTS – Classificação de Transporte Sincronizado.",
+    "GHS – Sistema Globalmente Harmonizado de Classificação e Rotulagem.",
+    "CTB – Código de Trânsito Brasileiro.",
+    "DRL – Luz de Rodagem Diurna.",
+    "MOPP – Movimentação Operacional de Produtos Perigosos."
+   ],
+   "correta": "B",
+   "explicacao": "GHS é a sigla em inglês do sistema da ONU que padroniza os 9 pictogramas, em losango de borda vermelha.",
+   "obs": "Na foto só aparecia a primeira alternativa (CTS). As outras quatro foram escritas para o estudo; na prova elas podem ser diferentes."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 1: que produtos são?",
+   "verso": "Explosivos",
+   "explicacao": "Fogos, dinamite, munição. Rótulo laranja."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 2: que produtos são?",
+   "verso": "Gases",
+   "explicacao": "2.1 inflamável · 2.2 não inflamável e não tóxico · 2.3 tóxico"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 3: que produtos são?",
+   "verso": "Líquidos inflamáveis",
+   "explicacao": "Gasolina, diesel, etanol, tinta. Rótulo vermelho."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 4: que produtos são?",
+   "verso": "Sólidos inflamáveis",
+   "explicacao": "4.1 sólido inflamável · 4.2 combustão espontânea · 4.3 perigoso quando molhado"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 5: que produtos são?",
+   "verso": "Oxidantes e peróxidos orgânicos",
+   "explicacao": "5.1 oxidante · 5.2 peróxido orgânico. Alimentam o fogo."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 6: que produtos são?",
+   "verso": "Tóxicos e infectantes",
+   "explicacao": "6.1 tóxico (veneno) · 6.2 infectante (material de hospital)"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 7: que produtos são?",
+   "verso": "Radioativos",
+   "explicacao": "Rótulo com o trevo da radiação."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 8: que produtos são?",
+   "verso": "Corrosivos",
+   "explicacao": "Ácido sulfúrico, soda cáustica. Rótulo preto e branco."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Classe 9: que produtos são?",
+   "verso": "Substâncias e artigos perigosos diversos",
+   "explicacao": "Tudo que é perigoso e não cabe nas outras: bateria de lítio, gelo seco."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Rótulo VERMELHO indica o quê?",
+   "verso": "Inflamável",
+   "explicacao": "Gás inflamável (2.1) ou líquido inflamável (3)."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Rótulo VERDE indica o quê?",
+   "verso": "Gás não inflamável e não tóxico",
+   "explicacao": "Subclasse 2.2: oxigênio medicinal, nitrogênio, extintor."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Rótulo AZUL indica o quê?",
+   "verso": "Perigoso quando molhado",
+   "explicacao": "Subclasse 4.3: solta gás inflamável em contato com a água."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Rótulo AMARELO indica o quê?",
+   "verso": "Oxidante",
+   "explicacao": "Subclasse 5.1."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Rótulo com listras vermelhas e brancas indica o quê?",
+   "verso": "Sólido inflamável",
+   "explicacao": "Subclasse 4.1."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "No painel laranja, o que é o número de CIMA?",
+   "verso": "Número de risco",
+   "explicacao": "Diz qual é o perigo. Pode ter X na frente."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "No painel laranja, o que é o número de BAIXO?",
+   "verso": "Número ONU",
+   "explicacao": "Quatro algarismos que dizem qual é o produto."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "No número de risco, o que significa algarismo repetido, como 33?",
+   "verso": "O risco é mais forte",
+   "explicacao": "30 = inflamável; 33 = muito inflamável."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Painel 33 / 1203: que produto é?",
+   "verso": "Gasolina",
+   "explicacao": "33 muito inflamável · ONU 1203"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Painel 30 / 1202: que produto é?",
+   "verso": "Óleo diesel",
+   "explicacao": "30 inflamável · ONU 1202"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Painel 23 / 1075: que produto é?",
+   "verso": "GLP (gás de cozinha)",
+   "explicacao": "2 gás + 3 inflamável · ONU 1075"
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Qual é o formato do rótulo de risco e o do painel de segurança?",
+   "verso": "Rótulo: losango. Painel: retângulo laranja.",
+   "explicacao": "O losango mostra a classe; o retângulo leva os números."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "O que indica o símbolo da árvore e do peixe?",
+   "verso": "Perigoso para o meio ambiente",
+   "explicacao": "Se vazar, contamina água, solo e animais."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "O que indica o símbolo do termômetro?",
+   "verso": "Produto transportado em temperatura elevada",
+   "explicacao": "Risco de queimadura só de encostar."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "O que é ponto de fulgor?",
+   "verso": "A menor temperatura em que o líquido solta vapor suficiente para acender com uma chama ou faísca",
+   "explicacao": "Quanto mais baixo, mais perigoso."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "frente": "Pode levar produto perigoso junto com alimento ou remédio?",
+   "verso": "Não",
+   "explicacao": "Risco de contaminação de quem vai comer ou usar."
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Quantos pontos vale cada infração?",
+   "verso": "Leve 3 · Média 4 · Grave 5 · Gravíssima 7"
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Excesso de velocidade: qual é a infração em cada faixa?",
+   "verso": "Até 20%: média. De 20% a 50%: grave. Mais de 50%: gravíssima",
+   "explicacao": "Acima de 50% vem multa vezes 3 e suspensão da CNH."
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Limite de pontos em 12 meses para suspender a CNH?",
+   "verso": "20, 30 ou 40",
+   "explicacao": "20 com duas ou mais gravíssimas · 30 com uma · 40 sem nenhuma"
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Quem exerce atividade remunerada: qual é o limite de pontos?",
+   "verso": "40 pontos, sempre",
+   "explicacao": "Com 30 pontos já pode fazer o curso preventivo."
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Exame toxicológico deu positivo: o que acontece?",
+   "verso": "Suspensão do direito de dirigir por 3 meses",
+   "explicacao": "Só termina com novo exame negativo (CTB, art. 148-A)."
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Suspensão e cassação da CNH: qual é a diferença?",
+   "verso": "Suspensão é por um tempo. Cassação é perder a CNH",
+   "explicacao": "Cassado só volta a tentar depois de 2 anos, refazendo os exames."
+  },
+  {
+   "modulo": "Legislação",
+   "frente": "Penalidade ou medida administrativa: reter o veículo é o quê?",
+   "verso": "Medida administrativa",
+   "explicacao": "Resolve o problema na hora. Penalidade pune: multa, suspensão, cassação."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "frente": "Quais são os 5 elementos da direção defensiva?",
+   "verso": "Conhecimento, atenção, previsão, decisão e habilidade"
+  },
+  {
+   "modulo": "Direção defensiva",
+   "frente": "Cite as condições adversas.",
+   "verso": "Luz, tempo, via, trânsito, veículo, carga e condutor",
+   "explicacao": "São os 7 pontos que o motorista confere o tempo todo."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "frente": "O que é a regra dos 2 segundos?",
+   "verso": "O tempo mínimo entre você e o veículo da frente",
+   "explicacao": "Com chuva, à noite ou com veículo pesado, aumente."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "frente": "Distância de parada é a soma de quais distâncias?",
+   "verso": "Distância de reação + distância de frenagem",
+   "explicacao": "Reação: até pisar no freio. Frenagem: até parar."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "frente": "O que é a sequência certa ao chegar num acidente?",
+   "verso": "Sinalizar, chamar socorro e só depois ajudar as vítimas",
+   "explicacao": "Primeiro a sua segurança. Uma segunda batida piora tudo."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "frente": "Ligue cada classe de incêndio ao material: A, B, C, D",
+   "verso": "A sólidos · B líquidos inflamáveis · C elétricos ligados · D metais",
+   "explicacao": "Existe ainda a K: óleo e gordura de cozinha."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "frente": "Quais são os 4 elementos do tetraedro do fogo?",
+   "verso": "Combustível, comburente (oxigênio), calor e reação em cadeia",
+   "explicacao": "Tire um deles e o fogo apaga."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "frente": "A que distância mínima fica o triângulo?",
+   "verso": "30 metros da traseira do veículo",
+   "explicacao": "Em curva, chuva ou pista rápida, coloque mais longe."
+  }
+ ]
+}

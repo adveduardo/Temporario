@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#b3261e">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; object-src 'none'; base-uri 'none'">
-  <title>Mil Palavras · Espanhol</title>
+  <meta name="theme-color" content="#0f5c7a">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>Cartões de revisão</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilo.css">
@@ -13,76 +14,67 @@
 <body>
   <header>
     <div class="topo">
-      <h1>🇪🇸 Mil Palavras</h1>
-      <span id="meta-texto">0 / 1000</span>
+      <h1 id="titulo">Cartões de revisão</h1>
+      <div class="topo-botoes">
+        <button id="copiar-json" title="Copiar todos os cartões">📋 Copiar</button>
+        <button id="abrir-colar" title="Adicionar cartões">➕ Colar</button>
+      </div>
     </div>
-    <div class="barra" role="progressbar" aria-label="Meta de 1000 palavras" aria-valuemin="0" aria-valuemax="1000" id="barra"><i id="barra-cheia"></i></div>
-    <p class="resumo" id="resumo"></p>
+    <div class="andamento" id="andamento" hidden>
+      <div class="barra" role="progressbar" aria-label="Andamento" aria-valuemin="0" id="barra"><i id="barra-cheia"></i></div>
+      <p class="resumo" id="resumo"></p>
+    </div>
   </header>
 
   <main>
-    <section id="tela-estudar">
-      <p class="fila" id="fila"></p>
-      <article class="carta" id="carta" tabindex="0" aria-live="polite"></article>
-      <div class="botoes" id="botoes-virar"><button class="principal" id="virar">Virar carta</button></div>
-      <div class="botoes" id="botoes-nota" hidden>
-        <button class="errei" id="errei">✗ Errei</button>
-        <button class="acertei" id="acertei">✓ Acertei</button>
+    <section id="tela-inicio">
+      <button class="principal grande" id="comecar">Começar</button>
+      <button class="grande secundario" id="continuar" hidden></button>
+      <button class="grande secundario" id="so-erradas" hidden></button>
+
+      <h2>O que revisar</h2>
+      <div class="fichas" id="modulos" role="group" aria-label="Módulos"></div>
+      <h2>Tipo</h2>
+      <div class="fichas" id="tipos" role="group" aria-label="Tipo de cartão"></div>
+      <h2>Quantos</h2>
+      <div class="fichas" id="quantos" role="group" aria-label="Quantidade"></div>
+
+      <h2>Seu progresso</h2>
+      <ul class="placar" id="placar"></ul>
+    </section>
+
+    <section id="tela-estudar" hidden>
+      <article class="carta" id="carta" tabindex="-1"></article>
+      <div class="botoes" id="botoes"></div>
+      <button class="sair" id="sair">Parar e ver o resultado</button>
+    </section>
+
+    <section id="tela-fim" hidden></section>
+
+    <section id="tela-colar" hidden>
+      <h2>Adicionar cartões</h2>
+      <p>Cole o JSON aqui e toque em <b>Adicionar</b>. O que já existe não repete.</p>
+      <textarea id="entrada" rows="9" placeholder='{"cartoes":[ ... ]}' spellcheck="false" aria-label="JSON dos cartões"></textarea>
+      <div class="lado">
+        <button id="colar">📋 Colar</button>
+        <button class="principal" id="adicionar">Adicionar</button>
       </div>
-    </section>
-
-    <section id="tela-adicionar" hidden>
-      <h2>Adicionar palavras</h2>
-      <ol>
-        <li>Copie o pedido abaixo e cole no ChatGPT.</li>
-        <li>Converse em espanhol. Quando quiser guardar o vocabulário, escreva <b>gerar JSON</b>.</li>
-        <li>Copie a resposta, cole aqui e toque em <b>Importar</b>.</li>
-      </ol>
-      <button id="copiar-pedido">📋 Copiar pedido para o ChatGPT</button>
-      <details><summary>Ver o pedido</summary><pre id="pedido"></pre></details>
-      <label for="entrada">JSON do ChatGPT</label>
-      <textarea id="entrada" rows="10" placeholder='{"palavras":[ ... ]}' spellcheck="false"></textarea>
-      <button class="principal" id="importar">Importar</button>
-      <p id="aviso-importar" role="status"></p>
-    </section>
-
-    <section id="tela-palavras" hidden>
-      <h2>Minhas palavras</h2>
-      <input type="search" id="busca" placeholder="Buscar em espanhol ou português" aria-label="Buscar">
-      <ul id="lista"></ul>
-    </section>
-
-    <section id="tela-ajustes" hidden>
-      <h2>Ajustes</h2>
-      <label for="por-dia">Palavras novas por dia</label>
-      <input type="number" id="por-dia" min="1" max="100" inputmode="numeric">
-      <label for="frente">Frente da carta</label>
-      <select id="frente">
-        <option value="es">Espanhol (entender)</option>
-        <option value="pt">Português (falar)</option>
-        <option value="mix">Misturado</option>
-      </select>
-      <label for="sotaque">Sotaque do áudio</label>
-      <select id="sotaque">
-        <option value="es-ES">Espanha</option>
-        <option value="es-MX">México</option>
-        <option value="es-US">América Latina / EUA</option>
-      </select>
-      <h3>Cópia de segurança</h3>
-      <p>O progresso fica salvo neste aparelho. Para levar a outro, baixe a cópia aqui e restaure lá.</p>
-      <button id="exportar">⬇️ Baixar cópia</button>
-      <label for="restaurar">Restaurar cópia</label>
-      <input type="file" id="restaurar" accept=".json,application/json">
-      <p id="aviso-copia" role="status"></p>
+      <p id="aviso-colar" role="status"></p>
+      <details>
+        <summary>Pedir cartões novos ao ChatGPT</summary>
+        <p>Copie este pedido, cole no ChatGPT junto com a matéria e traga a resposta para cá.</p>
+        <button id="copiar-pedido">📋 Copiar pedido</button>
+        <pre id="pedido"></pre>
+      </details>
+      <details>
+        <summary>Apagar</summary>
+        <p><button id="zerar">Zerar meu progresso</button></p>
+        <p><button id="apagar-colados">Apagar os cartões que eu colei</button></p>
+      </details>
+      <button class="grande secundario" id="voltar">Voltar</button>
     </section>
   </main>
-
-  <nav>
-    <button data-tela="estudar" aria-current="page">🎴<span>Estudar</span></button>
-    <button data-tela="adicionar">➕<span>Adicionar</span></button>
-    <button data-tela="palavras">📚<span>Palavras</span></button>
-    <button data-tela="ajustes">⚙️<span>Ajustes</span></button>
-  </nav>
+  <div class="recado" id="recado" role="status" hidden></div>
 
   <script type="module" src="app.js"></script>
 </body>
