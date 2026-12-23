@@ -1,5 +1,422 @@
 {
  "titulo": "Produtos perigosos",
+ "mapas": [
+  {
+   "modulo": "Legislação",
+   "titulo": "Pontos e CNH",
+   "centro": "🚦 Pontos e CNH",
+   "ramos": [
+    {
+     "figura": "🔢",
+     "nome": "Quanto vale",
+     "itens": [
+      "Leve 3",
+      "Média 4",
+      "Grave 5",
+      "Gravíssima 7"
+     ]
+    },
+    {
+     "figura": "📅",
+     "nome": "Limite em 12 meses",
+     "itens": [
+      "20: duas ou mais gravíssimas",
+      "30: uma gravíssima",
+      "40: nenhuma gravíssima",
+      "40 sempre: atividade remunerada"
+     ]
+    },
+    {
+     "figura": "🏎️",
+     "nome": "Excesso de velocidade",
+     "itens": [
+      "Até 20%: média",
+      "De 20% a 50%: grave",
+      "Mais de 50%: gravíssima + suspensão"
+     ]
+    },
+    {
+     "figura": "👁️",
+     "nome": "Exame de aptidão física",
+     "itens": [
+      "Menos de 50 anos: 10 anos",
+      "50 a 69: 5 anos",
+      "70 ou mais: 3 anos"
+     ]
+    },
+    {
+     "figura": "⚖️",
+     "nome": "Punição ou medida",
+     "itens": [
+      "Punição: multa, advertência, suspensão, cassação",
+      "Medida: retenção, remoção, recolhimento"
+     ]
+    }
+   ]
+  },
+  {
+   "modulo": "Direção defensiva",
+   "titulo": "Direção defensiva",
+   "centro": "🚚 Dirigir por você e pelos outros",
+   "ramos": [
+    {
+     "figura": "🖐️",
+     "nome": "5 elementos",
+     "itens": [
+      "Conhecimento",
+      "Atenção",
+      "Previsão",
+      "Decisão",
+      "Habilidade"
+     ]
+    },
+    {
+     "figura": "⚠️",
+     "nome": "Condições adversas",
+     "itens": [
+      "Luz",
+      "Tempo",
+      "Via",
+      "Trânsito",
+      "Veículo",
+      "Carga",
+      "Condutor"
+     ]
+    },
+    {
+     "figura": "📏",
+     "nome": "Distância",
+     "itens": [
+      "2 segundos do veículo da frente",
+      "Mais com chuva, noite ou veículo pesado",
+      "Parada = reação + frenagem"
+     ]
+    },
+    {
+     "figura": "💦",
+     "nome": "Aquaplanagem",
+     "itens": [
+      "Água + velocidade + pneu gasto",
+      "Tire o pé do acelerador",
+      "Volante reto",
+      "Não freie"
+     ]
+    }
+   ]
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "titulo": "Fogo",
+   "centro": "🔥 Fogo",
+   "ramos": [
+    {
+     "figura": "🔺",
+     "nome": "O que faz o fogo",
+     "itens": [
+      "Combustível",
+      "Oxigênio",
+      "Calor",
+      "Reação em cadeia"
+     ]
+    },
+    {
+     "figura": "🧯",
+     "nome": "Como apagar",
+     "itens": [
+      "Resfriar: tira o calor",
+      "Abafar: tira o oxigênio",
+      "Isolar: tira o combustível",
+      "Extinção química: quebra a reação"
+     ]
+    },
+    {
+     "figura": "🅰️",
+     "nome": "Classe A",
+     "itens": [
+      "Sólidos",
+      "Deixam brasa e cinza",
+      "Água serve"
+     ]
+    },
+    {
+     "figura": "⛽",
+     "nome": "Classe B",
+     "itens": [
+      "Líquidos inflamáveis",
+      "Gasolina, álcool, diesel"
+     ]
+    },
+    {
+     "figura": "⚡",
+     "nome": "Classe C",
+     "itens": [
+      "Elétrico ligado",
+      "CO2 ou pó químico",
+      "Água nunca"
+     ]
+    },
+    {
+     "figura": "🔩",
+     "nome": "Classe D",
+     "itens": [
+      "Metais: magnésio, titânio",
+      "Pó especial",
+      "Água piora"
+     ]
+    }
+   ]
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "titulo": "As 9 classes",
+   "centro": "☣️ Produtos perigosos",
+   "ramos": [
+    {
+     "figura": "💥",
+     "nome": "1 e 2",
+     "itens": [
+      "1: explosivos",
+      "2.1: gás inflamável",
+      "2.2: gás não inflamável",
+      "2.3: gás tóxico"
+     ]
+    },
+    {
+     "figura": "🔥",
+     "nome": "3 e 4",
+     "itens": [
+      "3: líquidos inflamáveis",
+      "4.1: sólido inflamável",
+      "4.2: combustão espontânea",
+      "4.3: perigoso quando molhado"
+     ]
+    },
+    {
+     "figura": "🧪",
+     "nome": "5 e 6",
+     "itens": [
+      "5.1: oxidante",
+      "5.2: peróxido orgânico",
+      "6.1: tóxico",
+      "6.2: infectante"
+     ]
+    },
+    {
+     "figura": "☢️",
+     "nome": "7, 8 e 9",
+     "itens": [
+      "7: radioativo",
+      "8: corrosivo",
+      "9: diversos"
+     ]
+    }
+   ]
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "titulo": "Sinalização do caminhão",
+   "centro": "🔶 Rótulo e painel",
+   "ramos": [
+    {
+     "figura": "🔷",
+     "nome": "Rótulo de risco",
+     "itens": [
+      "Formato de losango",
+      "Laterais e traseira",
+      "Mostra a classe"
+     ]
+    },
+    {
+     "figura": "🟧",
+     "nome": "Painel de segurança",
+     "itens": [
+      "Retângulo laranja",
+      "Nos 4 lados",
+      "Leva os números"
+     ]
+    },
+    {
+     "figura": "🔢",
+     "nome": "Os números",
+     "itens": [
+      "Em cima: número de risco",
+      "Embaixo: número ONU",
+      "X na frente: não jogue água",
+      "Repetido: risco mais forte"
+     ]
+    },
+    {
+     "figura": "🎨",
+     "nome": "Cores do rótulo",
+     "itens": [
+      "Vermelho: inflamável",
+      "Verde: gás não inflamável",
+      "Azul: perigoso quando molhado",
+      "Amarelo: oxidante"
+     ]
+    }
+   ]
+  }
+ ],
+ "fluxogramas": [
+  {
+   "modulo": "Legislação",
+   "titulo": "Cruzamento sem sinalização: quem passa?",
+   "figura": "🚗",
+   "passos": [
+    "Chegou no cruzamento sem placa e sem sinal",
+    {
+     "pergunta": "Um dos veículos vem pela rodovia?",
+     "sim": [
+      "Ele passa primeiro"
+     ]
+    },
+    {
+     "pergunta": "É uma rotatória?",
+     "sim": [
+      "Passa quem já está nela"
+     ]
+    },
+    "Passa quem vem pela direita"
+   ]
+  },
+  {
+   "modulo": "Direção defensiva",
+   "titulo": "O caminhão começou a aquaplanar",
+   "figura": "💦",
+   "passos": [
+    "Tire o pé do acelerador",
+    "Segure o volante reto",
+    {
+     "pergunta": "O pneu voltou a tocar o chão?",
+     "sim": [
+      "Siga mais devagar e aumente a distância"
+     ],
+     "nao": [
+      "Continue sem acelerar e sem frear"
+     ]
+    }
+   ]
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "titulo": "Cheguei em um acidente",
+   "figura": "🚨",
+   "passos": [
+    "Sinalize: triângulo a no mínimo 30 metros",
+    {
+     "pergunta": "Tem produto perigoso?",
+     "sim": [
+      "Afaste-se com o vento pelas costas",
+      "Isole a área",
+      "Ligue 193",
+      "Não toque no produto"
+     ],
+     "nao": [
+      "Ligue 192 (SAMU) ou 193 (Bombeiros)",
+      "Ajude sem mexer na vítima"
+     ]
+    },
+    {
+     "pergunta": "A vítima corre perigo imediato, como fogo?",
+     "sim": [
+      "Só nesse caso retire do veículo"
+     ]
+    },
+    "Fique com a vítima até o socorro chegar"
+   ]
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "titulo": "Que tipo de fogo é este?",
+   "figura": "🧯",
+   "passos": [
+    {
+     "pergunta": "É equipamento elétrico ligado?",
+     "sim": [
+      "Classe C",
+      "CO2 ou pó químico. Água nunca!"
+     ]
+    },
+    {
+     "pergunta": "É líquido inflamável?",
+     "sim": [
+      "Classe B",
+      "Abafar"
+     ]
+    },
+    {
+     "pergunta": "É metal, como magnésio?",
+     "sim": [
+      "Classe D",
+      "Pó especial. Água piora"
+     ]
+    },
+    "Classe A: sólido que deixa brasa. Água resfria"
+   ]
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "titulo": "Vazou produto perigoso",
+   "figura": "☣️",
+   "passos": [
+    "Sinalize a via",
+    "Isole a carga",
+    "Afaste-se com o vento pelas costas",
+    "Chame a emergência: 193",
+    {
+     "pergunta": "Precisa passar a carga para outro veículo?",
+     "sim": [
+      "Só com equipe especializada"
+     ]
+    }
+   ]
+  }
+ ],
+ "macetes": [
+  {
+   "modulo": "Legislação",
+   "figura": "🔢",
+   "titulo": "Pontos da multa",
+   "texto": "Conte 3, 4, 5 e pule o 6: a gravíssima vale 7."
+  },
+  {
+   "modulo": "Legislação",
+   "figura": "🪪",
+   "titulo": "Suspensão ou cassação",
+   "texto": "Suspensa volta. Cassada começa de novo."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "figura": "⏱️",
+   "titulo": "2 segundos",
+   "texto": "O da frente passou por um poste? Diga \"mil e um, mil e dois\". Se você passou antes de terminar, está perto demais."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "figura": "📞",
+   "titulo": "Telefones em ordem",
+   "texto": "190 Polícia Militar · 191 Polícia Rodoviária Federal · 192 SAMU · 193 Bombeiros."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "figura": "🧯",
+   "titulo": "Classes do fogo",
+   "texto": "A de Aparas (papel, madeira). B de Bomba de posto (líquidos). C de Corrente elétrica. D de Duro (metal)."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "figura": "💧",
+   "titulo": "O X do painel",
+   "texto": "X na frente do número é um \"não\" na mangueira: não jogue água."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "figura": "🔶",
+   "titulo": "Rótulo × painel",
+   "texto": "Losango mostra a classe. Laranja mostra os números. Na frente do caminhão, só o laranja."
+  }
+ ],
  "cartoes": [
   {
    "modulo": "Legislação",
@@ -1231,25 +1648,29 @@
    "modulo": "Produtos perigosos",
    "frente": "Painel 33 / 1203: que produto é?",
    "verso": "Gasolina",
-   "explicacao": "33 muito inflamável · ONU 1203"
+   "explicacao": "33 muito inflamável · ONU 1203",
+   "svg": "<svg viewBox='0 0 300 200'><rect x='30' y='20' width='240' height='160' fill='#ff8a00' stroke='#111' stroke-width='8'/><path d='M30 100H270' stroke='#111' stroke-width='8'/><text x='150' y='80' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>33</text><text x='150' y='160' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>1203</text></svg>"
   },
   {
    "modulo": "Produtos perigosos",
    "frente": "Painel 30 / 1202: que produto é?",
    "verso": "Óleo diesel",
-   "explicacao": "30 inflamável · ONU 1202"
+   "explicacao": "30 inflamável · ONU 1202",
+   "svg": "<svg viewBox='0 0 300 200'><rect x='30' y='20' width='240' height='160' fill='#ff8a00' stroke='#111' stroke-width='8'/><path d='M30 100H270' stroke='#111' stroke-width='8'/><text x='150' y='80' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>30</text><text x='150' y='160' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>1202</text></svg>"
   },
   {
    "modulo": "Produtos perigosos",
    "frente": "Painel 23 / 1075: que produto é?",
    "verso": "GLP (gás de cozinha)",
-   "explicacao": "2 gás + 3 inflamável · ONU 1075"
+   "explicacao": "2 gás + 3 inflamável · ONU 1075",
+   "svg": "<svg viewBox='0 0 300 200'><rect x='30' y='20' width='240' height='160' fill='#ff8a00' stroke='#111' stroke-width='8'/><path d='M30 100H270' stroke='#111' stroke-width='8'/><text x='150' y='80' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>23</text><text x='150' y='160' font-family='sans-serif' font-size='56' font-weight='700' text-anchor='middle' fill='#111'>1075</text></svg>"
   },
   {
    "modulo": "Produtos perigosos",
    "frente": "Qual é o formato do rótulo de risco e o do painel de segurança?",
    "verso": "Rótulo: losango. Painel: retângulo laranja.",
-   "explicacao": "O losango mostra a classe; o retângulo leva os números."
+   "explicacao": "O losango mostra a classe; o retângulo leva os números.",
+   "svg": "<svg viewBox='0 0 300 170'><path d='M75 15L145 85L75 155L5 85Z' fill='#d62828' stroke='#111' stroke-width='5'/><text x='75' y='130' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='#fff'>3</text><path d='M75 50c16 18 20 26 20 36a20 20 0 0 1-40 0c0-8 6-12 9-20 4 4 6 8 7 12 5-8 7-16 4-28z' fill='#fff'/><rect x='170' y='45' width='120' height='80' fill='#ff8a00' stroke='#111' stroke-width='5'/><path d='M170 85H290' stroke='#111' stroke-width='5'/><text x='230' y='76' font-family='sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='#111'>33</text><text x='230' y='116' font-family='sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='#111'>1203</text></svg>"
   },
   {
    "modulo": "Produtos perigosos",
@@ -1362,6 +1783,86 @@
    "frente": "A que distância mínima fica o triângulo?",
    "verso": "30 metros da traseira do veículo",
    "explicacao": "Em curva, chuva ou pista rápida, coloque mais longe."
+  },
+  {
+   "modulo": "Legislação",
+   "lacuna": "A infração gravíssima vale {{7}} pontos na CNH.",
+   "explicacao": "Leve 3, média 4, grave 5 e gravíssima 7."
+  },
+  {
+   "modulo": "Legislação",
+   "lacuna": "Quem dirige com a CNH suspensa tem a CNH {{cassada}}.",
+   "explicacao": "CTB, art. 263, I."
+  },
+  {
+   "modulo": "Legislação",
+   "lacuna": "Passar mais de {{50%}} acima do limite de velocidade leva à suspensão da CNH.",
+   "explicacao": "É gravíssima, com multa vezes 3 (CTB, art. 218, III)."
+  },
+  {
+   "modulo": "Legislação",
+   "lacuna": "Antes dos 70 anos, o exame toxicológico das categorias C, D e E se repete a cada {{2 anos e 6 meses}}.",
+   "explicacao": "CTB, art. 148-A."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "lacuna": "Distância de parada = distância de {{reação}} + distância de {{frenagem}}.",
+   "explicacao": "Reação: até pisar no freio. Frenagem: até parar."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "lacuna": "Se o veículo aquaplanar, tire o pé do {{acelerador}} e não {{freie}}.",
+   "explicacao": "Volante reto até o pneu voltar a tocar o chão."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "lacuna": "No cruzamento sem sinalização, a preferência é de quem vem pela {{direita}}.",
+   "explicacao": "CTB, art. 29, III."
+  },
+  {
+   "modulo": "Direção defensiva",
+   "lacuna": "A principal causa de acidentes é a falha {{humana}}.",
+   "explicacao": "Pressa, distração, sono, álcool."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "lacuna": "O triângulo fica a no mínimo {{30}} metros da traseira do veículo.",
+   "explicacao": "Em curva, chuva ou pista rápida, coloque mais longe."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "lacuna": "O SAMU atende no {{192}} e os Bombeiros no {{193}}.",
+   "explicacao": "190 é a Polícia Militar e 191 é a Polícia Rodoviária Federal."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "lacuna": "Fogo em equipamento elétrico ligado é da classe {{C}}.",
+   "explicacao": "Use CO2 ou pó químico. Água dá choque."
+  },
+  {
+   "modulo": "Socorro e incêndio",
+   "lacuna": "A água apaga o fogo por {{resfriamento}}: ela tira o calor.",
+   "explicacao": "Abafar tira o oxigênio; isolar tira o combustível."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "lacuna": "O X no painel laranja avisa: o produto reage perigosamente com a {{água}}.",
+   "explicacao": "X = não jogue água."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "lacuna": "O rótulo de risco tem formato de {{losango}}.",
+   "explicacao": "O painel de segurança é um retângulo laranja."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "lacuna": "A classe 3 é a dos {{líquidos inflamáveis}}.",
+   "explicacao": "Gasolina, diesel, etanol, tinta."
+  },
+  {
+   "modulo": "Produtos perigosos",
+   "lacuna": "No painel laranja, o número de baixo é o número {{ONU}}.",
+   "explicacao": "Quatro algarismos que dizem qual é o produto."
   }
  ]
 }

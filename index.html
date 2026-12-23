@@ -5,21 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f5c7a">
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; object-src 'none'; base-uri 'none'">
   <title>Cartões de revisão</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
   <header>
-    <div class="topo">
+    <div class="capa" id="capa">
       <h1 id="titulo">Cartões de revisão</h1>
-      <div class="topo-botoes">
-        <button id="copiar-json" title="Copiar todos os cartões">📋 Copiar</button>
-        <button id="abrir-colar" title="Adicionar cartões">➕ Colar</button>
-      </div>
+      <p id="capa-resumo"></p>
+      <div class="barra clara"><i id="capa-cheia"></i></div>
     </div>
+    <nav class="ferramentas" id="ferramentas" aria-label="Ferramentas">
+      <button id="abrir-modelo"><span aria-hidden="true">🤖</span>Modelo</button>
+      <button id="abrir-colar"><span aria-hidden="true">➕</span>Colar</button>
+      <button id="copiar-json"><span aria-hidden="true">📋</span>Copiar</button>
+      <button id="abrir-limpar"><span aria-hidden="true">🧹</span>Limpar</button>
+    </nav>
     <div class="andamento" id="andamento" hidden>
       <div class="barra" role="progressbar" aria-label="Andamento" aria-valuemin="0" id="barra"><i id="barra-cheia"></i></div>
       <p class="resumo" id="resumo"></p>
@@ -28,19 +33,38 @@
 
   <main>
     <section id="tela-inicio">
-      <button class="principal grande" id="comecar">Começar</button>
+      <div class="painel vazio" id="vazio" hidden>
+        <h2>Está tudo limpo</h2>
+        <p>1. Toque em <b>🤖 Modelo</b>: o pedido para a IA já sai copiado.<br>2. Cole na IA junto com a sua matéria.<br>3. Copie a resposta e volte em <b>➕ Colar</b>.</p>
+      </div>
+      <button class="viva grande" id="comecar">Começar</button>
       <button class="grande secundario" id="continuar" hidden></button>
       <button class="grande secundario" id="so-erradas" hidden></button>
 
-      <h2>O que revisar</h2>
-      <div class="fichas" id="modulos" role="group" aria-label="Módulos"></div>
-      <h2>Tipo</h2>
-      <div class="fichas" id="tipos" role="group" aria-label="Tipo de cartão"></div>
-      <h2>Quantos</h2>
-      <div class="fichas" id="quantos" role="group" aria-label="Quantidade"></div>
+      <div id="bloco-aprender">
+        <h2>Aprender antes de treinar</h2>
+        <div class="atalhos" id="atalhos"></div>
+      </div>
 
-      <h2>Seu progresso</h2>
-      <ul class="placar" id="placar"></ul>
+      <div class="painel" id="bloco-filtros">
+        <h2>O que revisar</h2>
+        <div class="fichas" id="modulos" role="group" aria-label="Módulos"></div>
+        <h2>Tipo</h2>
+        <div class="fichas" id="tipos" role="group" aria-label="Tipo de cartão"></div>
+        <h2>Quantos</h2>
+        <div class="fichas" id="quantos" role="group" aria-label="Quantidade"></div>
+      </div>
+
+      <div class="painel" id="bloco-placar">
+        <h2>Seu progresso</h2>
+        <ul class="placar" id="placar"></ul>
+      </div>
+    </section>
+
+    <section id="tela-aprender" hidden>
+      <div class="fichas" id="aprender-tipos" role="group" aria-label="O que ver"></div>
+      <div id="aprender-lista"></div>
+      <button class="grande secundario" data-inicio>Voltar</button>
     </section>
 
     <section id="tela-estudar" hidden>
@@ -51,31 +75,59 @@
 
     <section id="tela-fim" hidden></section>
 
-    <section id="tela-colar" hidden>
-      <h2>Adicionar cartões</h2>
-      <p>Cole o JSON aqui e toque em <b>Adicionar</b>. O que já existe não repete.</p>
-      <textarea id="entrada" rows="9" placeholder='{"cartoes":[ ... ]}' spellcheck="false" aria-label="JSON dos cartões"></textarea>
-      <div class="lado">
-        <button id="colar">📋 Colar</button>
-        <button class="principal" id="adicionar">Adicionar</button>
+    <section id="tela-modelo" hidden>
+      <div class="painel">
+        <h2>Modelo para a IA</h2>
+        <ol class="passos">
+          <li>Toque em <b>Copiar o pedido</b>.</li>
+          <li>Cole no ChatGPT (ou outra IA) e mande a matéria junto: texto, foto ou PDF.</li>
+          <li>Copie a resposta inteira, volte aqui e toque em <b>➕ Colar</b>.</li>
+        </ol>
+        <p>A IA traz questões, cartões, palavras escondidas, mapas mentais, fluxogramas, desenhos e macetes. Se a resposta parar no meio, escreva <b>continue</b> para ela e cole cada parte: nada se repete.</p>
+        <button class="viva grande" id="copiar-pedido">📋 Copiar o pedido</button>
+        <button class="grande secundario" id="copiar-modelo">Copiar só o modelo JSON</button>
+        <details><summary>Ver o pedido</summary><pre id="pedido"></pre></details>
       </div>
-      <p id="aviso-colar" role="status"></p>
-      <details>
-        <summary>Pedir cartões novos ao ChatGPT</summary>
-        <p>Copie este pedido, cole no ChatGPT junto com a matéria e traga a resposta para cá.</p>
-        <button id="copiar-pedido">📋 Copiar pedido</button>
-        <pre id="pedido"></pre>
-      </details>
-      <details>
-        <summary>Apagar</summary>
-        <p><button id="zerar">Zerar meu progresso</button></p>
-        <p><button id="apagar-colados">Apagar os cartões que eu colei</button></p>
-      </details>
-      <button class="grande secundario" id="voltar">Voltar</button>
+      <button class="grande secundario" data-inicio>Voltar</button>
+    </section>
+
+    <section id="tela-colar" hidden>
+      <div class="painel">
+        <h2>Colar a resposta da IA</h2>
+        <p>Cole o JSON aqui e toque em <b>Adicionar</b>. O que já existe não repete.</p>
+        <textarea id="entrada" rows="8" placeholder='{"cartoes":[ ... ]}' spellcheck="false" aria-label="JSON dos cartões"></textarea>
+        <div class="lado">
+          <button id="colar">📋 Colar</button>
+          <button class="viva" id="adicionar">Adicionar</button>
+        </div>
+        <p id="aviso-colar" role="status"></p>
+      </div>
+      <div class="painel">
+        <h2>Pôr uma imagem</h2>
+        <p>Se a IA fez uma figura, salve no celular e escolha aqui. Ela fica guardada neste aparelho.</p>
+        <button id="por-imagem">🖼️ Escolher imagem</button>
+        <input type="file" id="arquivo" accept="image/*" multiple hidden>
+      </div>
+      <button class="grande secundario" data-inicio>Voltar</button>
+    </section>
+
+    <section id="tela-limpar" hidden>
+      <div class="painel">
+        <h2>Limpar</h2>
+        <p>Vale só para este aparelho. O que você colou não volta depois de apagado: se quiser guardar, copie antes.</p>
+        <div class="pilha">
+          <button id="limpar-copiar">📋 Copiar tudo antes</button>
+          <button class="perigo" id="limpar-tudo">🧹 Limpar tudo e começar do zero</button>
+          <button id="zerar">Zerar só os acertos e erros</button>
+          <button id="apagar-colados">Apagar só o que eu colei</button>
+          <button id="trazer-base">Trazer de volta os cartões do site</button>
+        </div>
+      </div>
+      <button class="grande secundario" data-inicio>Voltar</button>
     </section>
   </main>
   <div class="recado" id="recado" role="status" hidden></div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
